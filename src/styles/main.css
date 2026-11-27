@@ -1,13 +1,144 @@
 @import "tailwindcss";
+/* Self-hosted display font (Latin subset only), font-display: swap. No Google Fonts CDN. */
+@import "@fontsource/fredoka/latin-500.css";
+@import "@fontsource/fredoka/latin-600.css";
 
-/* Design tokens (pastel palette, 18 type colours, display font) arrive in batch 7. */
+/* ------------------------------------------------------------------ */
+/* Design tokens                                                       */
+/* ------------------------------------------------------------------ */
+
 @theme {
+  --font-display: "Fredoka", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+
+  /* Surfaces + text. Text is always ink on light/pastel backgrounds (WCAG AA). */
   --color-canvas: #faf8f5;
+  --color-surface: #ffffff;
   --color-ink: #2b2d42;
+  --color-ink-muted: #565a73; /* ≥ 4.5:1 on canvas, white and every type pastel */
+  --color-mist: #ecebe7; /* skeleton base, dividers */
+
+  /* Pastel accents */
+  --color-accent: #ffc9c9; /* soft Poké Ball red */
+  --color-focus: #4c6fff;
+
+  /* One pastel per type (18). Used for badges and the card gradient (first type). */
+  --color-type-normal: #e6e1d3;
+  --color-type-fire: #ffd8c2;
+  --color-type-water: #cfe6ff;
+  --color-type-electric: #fff1a8;
+  --color-type-grass: #cdeccf;
+  --color-type-ice: #d4f4f4;
+  --color-type-fighting: #f8cbc4;
+  --color-type-poison: #e4d2f4;
+  --color-type-ground: #f1dfb6;
+  --color-type-flying: #dcdcfb;
+  --color-type-psychic: #ffd1e3;
+  --color-type-bug: #e3efb8;
+  --color-type-rock: #e6dcb8;
+  --color-type-ghost: #dad0ec;
+  --color-type-dragon: #dcd8fc;
+  --color-type-dark: #ddd4cc;
+  --color-type-steel: #dde3ea;
+  --color-type-fairy: #fbd6ef;
+
+  /* Soft, layered shadows (no hard borders). */
+  --shadow-soft: 0 1px 2px rgb(43 45 66 / 0.04), 0 4px 12px rgb(43 45 66 / 0.06);
+  --shadow-lifted: 0 2px 4px rgb(43 45 66 / 0.05), 0 12px 28px rgb(43 45 66 / 0.12);
+
+  --radius-card: 1.5rem; /* 24px */
+
+  --animate-shimmer: shimmer 1.4s ease-in-out infinite;
 }
 
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
 @layer base {
-  body {
-    @apply bg-canvas text-ink antialiased;
+  html {
+    -webkit-text-size-adjust: 100%;
   }
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold tracking-tight;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-focus;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Small primitives shared by *different* components (not whole components). */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  .badge {
+    @apply inline-flex h-6 items-center rounded-full px-3 text-xs font-semibold text-ink capitalize;
+  }
+  .skeleton {
+    @apply rounded-2xl bg-mist motion-safe:shimmer;
+  }
+  .btn-pill {
+    @apply inline-flex items-center gap-2 rounded-full bg-surface px-4 py-2 font-medium text-ink shadow-soft
+      motion-safe:transition motion-safe:duration-200 hover:shadow-lifted disabled:cursor-not-allowed disabled:opacity-60;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Custom utilities (work with variants: motion-safe:fade-in-up, …)    */
+/* ------------------------------------------------------------------ */
+
+/* Fade in from 16px below as an element enters the viewport.
+   CSS scroll-driven animation only: no JS, and never hidden by default.
+   Without support (or under reduced motion via motion-safe:), it's simply visible. */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@utility fade-in-up {
+  @supports (animation-timeline: view()) {
+    animation: fade-in-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+}
+
+/* Skeleton shimmer: a highlight sweeping across via transform (not background-position). */
+@keyframes shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@utility shimmer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.65), transparent);
+    animation: var(--animate-shimmer);
+  }
+}
+
+/* Faint Poké Ball drawn in pure SVG, used as a watermark behind card images. */
+@utility pokeball {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%232b2d42' stroke-width='5'%3E%3Ccircle cx='50' cy='50' r='45'/%3E%3Cpath d='M5 50h28M67 50h28'/%3E%3Ccircle cx='50' cy='50' r='15'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  opacity: 0.07;
+}
+
+/* Pixel-art sprites stay crisp when scaled up. */
+@utility pixelated {
+  image-rendering: pixelated;
 }

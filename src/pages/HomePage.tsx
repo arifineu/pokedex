@@ -1,7 +1,8 @@
 import { Link } from 'react-router';
 import type { PokemonListResponse } from '../api/types';
 import { useRouteData } from '../data/route-data';
-import { displayName, formatDexNumber } from '../lib/format';
+import { CardGrid } from '../components/CardGrid';
+import { PokemonCard } from '../components/PokemonCard';
 import { DEFAULT_DESCRIPTION, SITE_NAME, pageTitle, type HeadTags } from '../lib/head';
 import type { HeadArgs, LoaderArgs } from '../routes';
 
@@ -40,25 +41,29 @@ export function homeHead(_data: PokemonListResponse, { publicUrl, search }: Head
   };
 }
 
-/** Minimal SSR page for the SSR core. The real grid + pagination arrive in batch 8. */
+/** Card grid with the design-system card. Batch 8 adds the full home layout and pagination. */
 export function HomePage() {
   const { data, pagination } = useRouteData<PokemonListResponse>();
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8">
-      <h1 className="text-3xl font-bold">All Pokémon</h1>
-      <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+    <>
+      <h1 className="mb-10 text-3xl sm:text-4xl">All Pokémon</h1>
+      <CardGrid size="lg">
         {data.map((p) => (
-          <li key={p.id}>
-            <Link to={`/pokemon/${p.name}`} className="underline">
-              {formatDexNumber(p.id)} {displayName(p.name)}
-            </Link>
-          </li>
+          <PokemonCard key={p.id} id={p.id} name={p.name} image={p.image} types={p.types} />
         ))}
-      </ul>
-      <nav aria-label="Pagination" className="mt-6 flex gap-4 underline">
-        {pagination.prevOffset !== null && <Link to={pageHref(pagination.prevOffset / PAGE_SIZE + 1)}>Previous</Link>}
-        {pagination.nextOffset !== null && <Link to={pageHref(pagination.nextOffset / PAGE_SIZE + 1)}>Next</Link>}
+      </CardGrid>
+      <nav aria-label="Pagination" className="mt-12 flex justify-center gap-3">
+        {pagination.prevOffset !== null && (
+          <Link to={pageHref(pagination.prevOffset / PAGE_SIZE + 1)} className="btn-pill">
+            ← Previous
+          </Link>
+        )}
+        {pagination.nextOffset !== null && (
+          <Link to={pageHref(pagination.nextOffset / PAGE_SIZE + 1)} className="btn-pill">
+            Next →
+          </Link>
+        )}
       </nav>
-    </main>
+    </>
   );
 }

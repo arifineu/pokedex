@@ -38,7 +38,7 @@ export function DetailPage() {
   const p = useRouteData<PokemonDetail>();
   const name = displayName(p.name);
   return (
-    <main className="mx-auto max-w-3xl px-4 py-8">
+    <section>
       <p>{formatDexNumber(p.id)}</p>
       <h1 className="text-3xl font-bold">{name}</h1>
       {/* LCP element: not lazy, high priority. */}
@@ -62,6 +62,6 @@ export function DetailPage() {
           </li>
         ))}
       </ol>
-    </main>
+    </section>
   );
 }

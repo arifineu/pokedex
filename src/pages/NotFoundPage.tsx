@@ -2,13 +2,18 @@ import { Link } from 'react-router';
 
 export function NotFoundPage() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-16">
-      <h1 className="text-3xl font-bold">Pokémon not found</h1>
-      <p className="mt-2">We couldn’t find what you were looking for. Check the spelling, or try searching.</p>
-      <p className="mt-4 flex gap-4 underline">
-        <Link to="/">Back to all Pokémon</Link>
-        <Link to="/search">Search</Link>
+    <section className="mx-auto flex max-w-xl flex-col items-center gap-4 py-16 text-center">
+      <span aria-hidden="true" className="pokeball block size-28 opacity-20" />
+      <h1 className="text-3xl">Pokémon not found</h1>
+      <p className="text-ink-muted">We couldn’t find what you were looking for. Check the spelling, or try searching.</p>
+      <p className="mt-2 flex flex-wrap justify-center gap-3">
+        <Link to="/" className="btn-pill bg-accent">
+          ← Back to Pokédex
+        </Link>
+        <Link to="/search" className="btn-pill">
+          Search
+        </Link>
       </p>
-    </main>
+    </section>
   );
 }

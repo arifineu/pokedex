@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import { matchPath, type Params } from 'react-router';
 import type { ApiClient } from './api/types';
+import { CardGridSkeleton, DetailSkeleton } from './components/Skeletons';
 import type { HeadTags } from './lib/head';
 import { DetailPage, detailHead, loadDetail } from './pages/DetailPage';
 import { HomePage, homeHead, loadHome } from './pages/HomePage';
@@ -31,11 +32,14 @@ export interface RouteDef {
   load?: (args: LoaderArgs) => Promise<unknown>;
   /** SSR routes only: <title> + meta (Open Graph) built from the loaded data. */
   head?: (data: unknown, args: HeadArgs) => HeadTags;
+  /** SSR routes only: shown during client-side navigation (never on a full page load). */
+  Skeleton?: ComponentType;
 }
 
 function ssr<T>(def: {
   path: string;
   Component: ComponentType;
+  Skeleton: ComponentType;
   load: (args: LoaderArgs) => Promise<T>;
   head: (data: T, args: HeadArgs) => HeadTags;
 }): RouteDef {
@@ -49,8 +53,8 @@ const csr = (path: string, Component: ComponentType): RouteDef => ({ path, mode:
  * (entry-server: which mode, which loader); the client reads it (App: <Routes>).
  */
 export const routes: RouteDef[] = [
-  ssr({ path: '/', Component: HomePage, load: loadHome, head: homeHead }),
-  ssr({ path: '/pokemon/:name', Component: DetailPage, load: loadDetail, head: detailHead }),
+  ssr({ path: '/', Component: HomePage, Skeleton: CardGridSkeleton, load: loadHome, head: homeHead }),
+  ssr({ path: '/pokemon/:name', Component: DetailPage, Skeleton: DetailSkeleton, load: loadDetail, head: detailHead }),
   csr('/search', SearchPage),
   csr('/team', TeamPage),
 ];

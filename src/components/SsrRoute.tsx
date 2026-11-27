@@ -64,10 +64,13 @@ export function SsrRoute({ route }: { route: RouteDef }) {
     }
   }, [result, route, location.pathname, location.search]);
 
-  // Loading only happens on client-side navigation. Skeletons replace this in batch 7.
+  // Only reachable on client-side navigation: a full page load always has data.
   if (!result) {
-    return (
-      <div aria-busy="true" className="mx-auto max-w-5xl px-4 py-16">
+    const Skeleton = route.Skeleton;
+    return Skeleton ? (
+      <Skeleton />
+    ) : (
+      <div aria-busy="true">
         <span className="sr-only">Loading…</span>
       </div>
     );
