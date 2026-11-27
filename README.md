@@ -23,7 +23,7 @@ Browser ──► Node server (Express)
 Requirements: **Node.js 20+**, npm.
 
 ```bash
-git clone <repo-url> pokedex && cd pokedex
+git clone https://github.com/arifineu/pokedex pokedex && cd pokedex
 npm ci
 
 npm run dev        # dev server with HMR → http://localhost:3000
