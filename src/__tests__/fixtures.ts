@@ -21,6 +21,8 @@ export const homeList: PokemonListResponse = {
   pagination: { limit: 20, offset: 0, total: firstPage.count, nextOffset: 20, prevOffset: null },
 };
 
+export const summary = (name: string) => toSummary(readFixture<RawPokemon>(`pokemon/${name}.json`));
+
 /** ApiClient whose methods are spies; any method without an override rejects. */
 export function fakeApi(overrides: Partial<ApiClient> = {}) {
   const fail = () => Promise.reject(new Error('unexpected API call'));
