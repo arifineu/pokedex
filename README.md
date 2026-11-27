@@ -1,5 +1,9 @@
 # Pokédex: BFF + React (Vite SSR)
 
+<p align="center">
+  <img src="docs/pokedex.gif" alt="Pokédex walkthrough: the home grid and pagination, detail pages with forms and the evolution chain, search, and the team page" width="800">
+</p>
+
 A Pokédex built on one Node.js server that does two jobs:
 
 - **BFF** at `/api/*`: aggregates, trims, and caches data from the public [PokéAPI](https://pokeapi.co), and serves official artwork as resized WebP.
