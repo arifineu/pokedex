@@ -1,4 +1,5 @@
 import { afterAll, afterEach, beforeAll } from 'vitest';
+import { calls } from './msw/handlers';
 import { server } from './msw/server';
 
 const LOOPBACK = new Set(['127.0.0.1', 'localhost', '[::1]', '::1']);
@@ -25,6 +26,7 @@ beforeAll(() =>
 );
 afterEach(() => {
   server.resetHandlers();
+  calls.clear();
   if (blockedRequests.length > 0) {
     const urls = blockedRequests.splice(0).join(', ');
     throw new Error(`Test tried to reach the real network: ${urls}`);

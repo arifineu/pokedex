@@ -1,0 +1,116 @@
+{
+  "id": 133,
+  "name": "eevee",
+  "generation": {
+    "name": "generation-i"
+  },
+  "genera": [
+    {
+      "genus": "しんかポケモン",
+      "language": {
+        "name": "ja-hrkt"
+      }
+    },
+    {
+      "genus": "진화포켓몬",
+      "language": {
+        "name": "ko"
+      }
+    },
+    {
+      "genus": "進化寶可夢",
+      "language": {
+        "name": "zh-hant"
+      }
+    },
+    {
+      "genus": "Pokémon Évolutif",
+      "language": {
+        "name": "fr"
+      }
+    },
+    {
+      "genus": "Evolutions-Pokémon",
+      "language": {
+        "name": "de"
+      }
+    },
+    {
+      "genus": "Pokémon Evolución",
+      "language": {
+        "name": "es"
+      }
+    },
+    {
+      "genus": "Pokémon Evoluzione",
+      "language": {
+        "name": "it"
+      }
+    },
+    {
+      "genus": "Evolution Pokémon",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "genus": "しんかポケモン",
+      "language": {
+        "name": "ja"
+      }
+    },
+    {
+      "genus": "进化宝可梦",
+      "language": {
+        "name": "zh-hans"
+      }
+    },
+    {
+      "genus": "Pokémon Evolución",
+      "language": {
+        "name": "es-419"
+      }
+    }
+  ],
+  "flavor_text_entries": [
+    {
+      "flavor_text": "Its genetic code\nis irregular.\nIt may mutate if\fit is exposed to\nradiation from\nelement STONEs.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "Its genetic code\nis irregular.\nIt may mutate if\fit is exposed to\nradiation from\nelement STONEs.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "Its genetic code\nis unstable, so it\ncould evolve in\fa variety of ways.\nThere are only a\nfew alive.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "It has the ability\nto alter the com­\nposition of its\fbody to suit its\nsurrounding envi­\nronment.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "Its irregularly\nconfigured DNA is\naffected by its\fsurroundings. It\nevolves if its en­\nvironment changes.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "Its ability to\nevolve into many\nforms allows it to\fadapt smoothly\nand perfectly to\nany environment.",
+      "language": {
+        "name": "en"
+      }
+    }
+  ],
+  "evolution_chain": {
+    "url": "https://pokeapi.co/api/v2/evolution-chain/67/"
+  }
+}

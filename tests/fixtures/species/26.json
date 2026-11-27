@@ -1,0 +1,116 @@
+{
+  "id": 26,
+  "name": "raichu",
+  "generation": {
+    "name": "generation-i"
+  },
+  "genera": [
+    {
+      "genus": "ねずみポケモン",
+      "language": {
+        "name": "ja-hrkt"
+      }
+    },
+    {
+      "genus": "쥐포켓몬",
+      "language": {
+        "name": "ko"
+      }
+    },
+    {
+      "genus": "鼠寶可夢",
+      "language": {
+        "name": "zh-hant"
+      }
+    },
+    {
+      "genus": "Pokémon Souris",
+      "language": {
+        "name": "fr"
+      }
+    },
+    {
+      "genus": "Maus-Pokémon",
+      "language": {
+        "name": "de"
+      }
+    },
+    {
+      "genus": "Pokémon Ratón",
+      "language": {
+        "name": "es"
+      }
+    },
+    {
+      "genus": "Pokémon Topo",
+      "language": {
+        "name": "it"
+      }
+    },
+    {
+      "genus": "Mouse Pokémon",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "genus": "ねずみポケモン",
+      "language": {
+        "name": "ja"
+      }
+    },
+    {
+      "genus": "鼠宝可梦",
+      "language": {
+        "name": "zh-hans"
+      }
+    },
+    {
+      "genus": "Pokémon Ratón",
+      "language": {
+        "name": "es-419"
+      }
+    }
+  ],
+  "flavor_text_entries": [
+    {
+      "flavor_text": "Its long tail\nserves as a\nground to protect\fitself from its\nown high voltage\npower.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "Its long tail\nserves as a\nground to protect\fitself from its\nown high voltage\npower.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "When electricity\nbuilds up inside\nits body, it\fbecomes feisty.\nIt also glows in\nthe dark.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "When its electric­\nity builds, its\nmuscles are stimu­\flated, and it be­\ncomes more aggres­\nsive than usual.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "If the electric\npouches in its\ncheeks become\ffully charged,\nboth ears will\nstand straight up.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "If its electric\npouches run empty,\nit raises its tail\fto gather electri­\ncity from the\natmosphere.",
+      "language": {
+        "name": "en"
+      }
+    }
+  ],
+  "evolution_chain": {
+    "url": "https://pokeapi.co/api/v2/evolution-chain/10/"
+  }
+}

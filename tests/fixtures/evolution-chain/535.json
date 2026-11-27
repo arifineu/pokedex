@@ -1,0 +1,10 @@
+{
+  "id": 535,
+  "chain": {
+    "species": {
+      "name": "koraidon",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/1007/"
+    },
+    "evolves_to": []
+  }
+}

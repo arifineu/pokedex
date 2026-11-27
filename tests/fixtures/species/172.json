@@ -1,0 +1,116 @@
+{
+  "id": 172,
+  "name": "pichu",
+  "generation": {
+    "name": "generation-ii"
+  },
+  "genera": [
+    {
+      "genus": "こねずみポケモン",
+      "language": {
+        "name": "ja-hrkt"
+      }
+    },
+    {
+      "genus": "아기쥐포켓몬",
+      "language": {
+        "name": "ko"
+      }
+    },
+    {
+      "genus": "小鼠寶可夢",
+      "language": {
+        "name": "zh-hant"
+      }
+    },
+    {
+      "genus": "Pokémon Minisouris",
+      "language": {
+        "name": "fr"
+      }
+    },
+    {
+      "genus": "Babymaus-Pokémon",
+      "language": {
+        "name": "de"
+      }
+    },
+    {
+      "genus": "Pokémon Ratoncito",
+      "language": {
+        "name": "es"
+      }
+    },
+    {
+      "genus": "Pokémon Topino",
+      "language": {
+        "name": "it"
+      }
+    },
+    {
+      "genus": "Tiny Mouse Pokémon",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "genus": "こねずみポケモン",
+      "language": {
+        "name": "ja"
+      }
+    },
+    {
+      "genus": "小鼠宝可梦",
+      "language": {
+        "name": "zh-hans"
+      }
+    },
+    {
+      "genus": "Pokémon Ratoncito",
+      "language": {
+        "name": "es-419"
+      }
+    }
+  ],
+  "flavor_text_entries": [
+    {
+      "flavor_text": "It is not yet\nskilled at storing\nelectricity.\fIt may send out a\njolt if amused\nor startled.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "Despite its small\nsize, it can zap\neven adult humans.\fHowever, if it\ndoes so, it also\nsurprises itself.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "It is unskilled at\nstoring electric\npower. Any kind of\fshock causes it to\ndischarge energy\nspontaneously.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "PICHU charges itself with electricity\nmore easily on days with thunderclouds\nor when the air is very dry.\fYou can hear the crackling of static\nelectricity coming off this POKéMON.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "When PICHU plays with others, it may\nshort out electricity with another\nPICHU, creating a shower of sparks.\fIn that event, this POKéMON will begin\ncrying, startled by the flash of sparks.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "It is still inept at retaining electricity.\nWhen it is startled, it discharges power\naccidentally. It gets better at holding\npower as it grows older.",
+      "language": {
+        "name": "en"
+      }
+    }
+  ],
+  "evolution_chain": {
+    "url": "https://pokeapi.co/api/v2/evolution-chain/10/"
+  }
+}

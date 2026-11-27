@@ -1,0 +1,161 @@
+// PURE functions: PokéAPI shapes in, BFF DTOs out. No I/O, no caching.
+import { imagePath } from '../../shared/images.js';
+import type { Ability, EvolutionEntry, PokemonDetail, Stat } from '../../shared/types.js';
+
+// ---- Upstream (PokéAPI) shapes: only the fields we read ----
+
+export interface NamedResource {
+  name: string;
+  url: string;
+}
+
+export interface RawPokemon {
+  id: number;
+  name: string;
+  height: number; // decimetres
+  weight: number; // hectograms
+  types: { slot: number; type: { name: string } }[];
+  abilities: { slot: number; is_hidden: boolean; ability: { name: string } }[];
+  stats: { base_stat: number; stat: { name: string } }[];
+  sprites: { front_default: string | null; back_default: string | null };
+  species: NamedResource;
+}
+
+export interface RawSpecies {
+  id: number;
+  name: string;
+  generation: { name: string };
+  genera: { genus: string; language: { name: string } }[];
+  flavor_text_entries: { flavor_text: string; language: { name: string } }[];
+  evolution_chain: { url: string };
+}
+
+export interface RawChainLink {
+  species: NamedResource;
+  evolves_to: RawChainLink[];
+}
+
+export interface RawEvolutionChain {
+  id: number;
+  chain: RawChainLink;
+}
+
+// ---- Helpers ----
+
+/** "https://pokeapi.co/api/v2/pokemon-species/133/" → 133 */
+export function idFromUrl(url: string): number {
+  const match = /\/(\d+)\/?$/.exec(url);
+  if (!match) throw new Error(`Cannot parse id from URL: ${url}`);
+  return Number(match[1]);
+}
+
+/** Round to one decimal without float noise (e.g. 0.30000000000000004). */
+const round1 = (x: number) => Math.round(x * 10) / 10;
+
+export const decimetresToMetres = (dm: number) => round1(dm / 10);
+export const hectogramsToKg = (hg: number) => round1(hg / 10);
+
+/**
+ * Game flavour text carries line breaks, form feeds and soft hyphens from the
+ * original cartridges. Replace them with spaces, collapse whitespace, trim.
+ */
+export function cleanFlavorText(text: string): string {
+  return text
+    .replace(/[\n\f\r­]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function englishDescription(species: Pick<RawSpecies, 'flavor_text_entries'>): string | null {
+  const entry = species.flavor_text_entries.find((e) => e.language.name === 'en');
+  if (!entry) return null;
+  return cleanFlavorText(entry.flavor_text) || null;
+}
+
+export function englishGenus(species: Pick<RawSpecies, 'genera'>): string | null {
+  return species.genera.find((g) => g.language.name === 'en')?.genus ?? null;
+}
+
+/**
+ * Flatten an evolution tree breadth-first by stage: the base form, then every
+ * stage-1 evolution, then stage 2… Branches are included, duplicates removed.
+ */
+export function flattenEvolution(root: RawChainLink): EvolutionEntry[] {
+  const out: EvolutionEntry[] = [];
+  const seen = new Set<number>();
+  let stage: RawChainLink[] = [root];
+  while (stage.length > 0) {
+    const next: RawChainLink[] = [];
+    for (const link of stage) {
+      const id = idFromUrl(link.species.url);
+      if (!seen.has(id)) {
+        seen.add(id);
+        out.push({ id, name: link.species.name });
+      }
+      next.push(...link.evolves_to);
+    }
+    stage = next;
+  }
+  return out;
+}
+
+export const sortedTypes = (p: Pick<RawPokemon, 'types'>) =>
+  [...p.types].sort((a, b) => a.slot - b.slot).map((t) => t.type.name);
+
+/** Upstream slot order; `is_hidden` → `hidden`. */
+export function toAbilities(p: Pick<RawPokemon, 'abilities'>): Ability[] {
+  return [...p.abilities].sort((a, b) => a.slot - b.slot).map((a) => ({ name: a.ability.name, hidden: a.is_hidden }));
+}
+
+export function toStats(p: Pick<RawPokemon, 'stats'>): Stat[] {
+  return p.stats.map((s) => ({ name: s.stat.name, value: s.base_stat }));
+}
+
+export function toSprites(p: Pick<RawPokemon, 'sprites'>): PokemonDetail['sprites'] {
+  return { front: p.sprites.front_default ?? null, back: p.sprites.back_default ?? null };
+}
+
+/** Keep only what we use, so cached entries stay small (raw responses are ~300 KB with `moves`). */
+export function slimPokemon(p: RawPokemon): RawPokemon {
+  return {
+    id: p.id,
+    name: p.name,
+    height: p.height,
+    weight: p.weight,
+    types: p.types.map((t) => ({ slot: t.slot, type: { name: t.type.name } })),
+    abilities: p.abilities.map((a) => ({ slot: a.slot, is_hidden: a.is_hidden, ability: { name: a.ability.name } })),
+    stats: p.stats.map((s) => ({ base_stat: s.base_stat, stat: { name: s.stat.name } })),
+    sprites: { front_default: p.sprites?.front_default ?? null, back_default: p.sprites?.back_default ?? null },
+    species: { name: p.species.name, url: p.species.url },
+  };
+}
+
+export function slimSpecies(s: RawSpecies): RawSpecies {
+  const en = s.flavor_text_entries.find((e) => e.language.name === 'en');
+  return {
+    id: s.id,
+    name: s.name,
+    generation: { name: s.generation.name },
+    genera: s.genera.filter((g) => g.language.name === 'en'),
+    flavor_text_entries: en ? [en] : [],
+    evolution_chain: { url: s.evolution_chain.url },
+  };
+}
+
+export function toDetail(p: RawPokemon, species: RawSpecies, chain: RawEvolutionChain): PokemonDetail {
+  return {
+    id: p.id,
+    name: p.name,
+    types: sortedTypes(p),
+    height: decimetresToMetres(p.height),
+    weight: hectogramsToKg(p.weight),
+    description: englishDescription(species),
+    genus: englishGenus(species),
+    generation: species.generation.name,
+    abilities: toAbilities(p),
+    stats: toStats(p),
+    evolution: flattenEvolution(chain.chain),
+    image: { url: imagePath(p.id, 475), width: 475, height: 475 },
+    sprites: toSprites(p),
+  };
+}

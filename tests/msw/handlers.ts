@@ -1,8 +1,56 @@
-import type { RequestHandler } from 'msw';
+import { readdirSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { http, HttpResponse, type RequestHandler } from 'msw';
 
 export const POKEAPI = 'https://pokeapi.co/api/v2';
 export const ARTWORK =
   'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork';
 
-// Fixture-backed PokéAPI/GitHub handlers are added with the endpoints (batches 2–5).
-export const handlers: RequestHandler[] = [];
+// String paths (not `new URL`): under jsdom the global URL is jsdom's, which node:fs rejects.
+export const FIXTURES = join(dirname(fileURLToPath(import.meta.url)), '../fixtures');
+export const readFixture = <T = unknown>(path: string): T =>
+  JSON.parse(readFileSync(join(FIXTURES, path), 'utf-8')) as T;
+
+// pokemon/<name>.json, served by name and by id.
+const pokemonByKey = new Map<string, unknown>();
+for (const file of readdirSync(join(FIXTURES, 'pokemon'))) {
+  const data = readFixture<{ id: number; name: string }>(`pokemon/${file}`);
+  pokemonByKey.set(data.name, data);
+  pokemonByKey.set(String(data.id), data);
+}
+
+/** Upstream request counter keyed by path, e.g. calls.get('/pokemon/pikachu'). Reset after each test. */
+export const calls = new Map<string, number>();
+export const countCall = (url: string) => {
+  const path = new URL(url).pathname.replace('/api/v2', '');
+  calls.set(path, (calls.get(path) ?? 0) + 1);
+};
+
+const notFound = () => new HttpResponse('Not Found', { status: 404 });
+
+function fixture(path: string) {
+  try {
+    return HttpResponse.json(readFixture<Record<string, unknown>>(path));
+  } catch {
+    return notFound();
+  }
+}
+
+export const handlers: RequestHandler[] = [
+  http.get(`${POKEAPI}/pokemon/:idOrName`, ({ request, params }) => {
+    countCall(request.url);
+    const data = pokemonByKey.get(String(params.idOrName));
+    return data ? HttpResponse.json(data as Record<string, unknown>) : notFound();
+  }),
+
+  http.get(`${POKEAPI}/pokemon-species/:id`, ({ request, params }) => {
+    countCall(request.url);
+    return fixture(`species/${String(params.id)}.json`);
+  }),
+
+  http.get(`${POKEAPI}/evolution-chain/:id`, ({ request, params }) => {
+    countCall(request.url);
+    return fixture(`evolution-chain/${String(params.id)}.json`);
+  }),
+];

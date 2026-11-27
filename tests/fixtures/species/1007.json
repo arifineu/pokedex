@@ -1,0 +1,116 @@
+{
+  "id": 1007,
+  "name": "koraidon",
+  "generation": {
+    "name": "generation-ix"
+  },
+  "genera": [
+    {
+      "genus": "パラドックスポケモン",
+      "language": {
+        "name": "ja-hrkt"
+      }
+    },
+    {
+      "genus": "패러독스포켓몬",
+      "language": {
+        "name": "ko"
+      }
+    },
+    {
+      "genus": "悖謬寶可夢",
+      "language": {
+        "name": "zh-hant"
+      }
+    },
+    {
+      "genus": "Paradoxe",
+      "language": {
+        "name": "fr"
+      }
+    },
+    {
+      "genus": "Paradox",
+      "language": {
+        "name": "de"
+      }
+    },
+    {
+      "genus": "Pokémon Paradoja",
+      "language": {
+        "name": "es"
+      }
+    },
+    {
+      "genus": "Pokémon Paradosso",
+      "language": {
+        "name": "it"
+      }
+    },
+    {
+      "genus": "Paradox Pokémon",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "genus": "パラドックスポケモン",
+      "language": {
+        "name": "ja"
+      }
+    },
+    {
+      "genus": "悖谬宝可梦",
+      "language": {
+        "name": "zh-hans"
+      }
+    },
+    {
+      "genus": "Pokémon Paradoja",
+      "language": {
+        "name": "es-419"
+      }
+    }
+  ],
+  "flavor_text_entries": [
+    {
+      "flavor_text": "Il s’agirait d’« Ailes-Royales », une créature qui, d’après un vieux récit d’exploration, aurait fendu la terre par la force de ses poings.",
+      "language": {
+        "name": "fr"
+      }
+    },
+    {
+      "flavor_text": "This seems to be the Winged King mentioned in an old expedition journal. It was said to have split the land with its bare fists.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "拳で　大地を　引き裂いたと古い　探検記に　記されたツバサノオウの　正体らしい。",
+      "language": {
+        "name": "ja"
+      }
+    },
+    {
+      "flavor_text": "Il ressemble à Motorizard, mais en bien plus robuste et violent. On ignore tout de son mode de vie.",
+      "language": {
+        "name": "fr"
+      }
+    },
+    {
+      "flavor_text": "This Pokémon resembles Cyclizar, but it is far burlier and more ferocious. Nothing is known about its ecology or other features.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "モトトカゲと　似た　印象だがはるかに　たくましく　凶暴。生態などは　一切　不明。",
+      "language": {
+        "name": "ja"
+      }
+    }
+  ],
+  "evolution_chain": {
+    "url": "https://pokeapi.co/api/v2/evolution-chain/535/"
+  }
+}

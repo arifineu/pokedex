@@ -1,7 +1,10 @@
 import compression from 'compression';
 import express, { type ErrorRequestHandler, type Express } from 'express';
 import { apiErrorHandler, apiNotFound } from './api/errors.js';
+import { createApiRouter } from './api/router.js';
 import { mountPages } from './render.js';
+import { createPokemonService } from './services/pokemon.js';
+import { createUpstream } from './services/upstream.js';
 
 export interface AppOptions {
   /** Vite middleware mode (true) or prebuilt dist/ (false). */
@@ -9,6 +12,10 @@ export interface AppOptions {
   /** Mount the page renderer. `false` gives an API-only app (BFF tests). */
   ssr?: boolean;
   root?: string;
+  /** PokéAPI base URL (env POKEAPI_BASE). */
+  pokeApiBase?: string;
+  /** Upstream timeout; injectable so tests can exercise the 504 path quickly. */
+  upstreamTimeoutMs?: number;
   hmr?: boolean;
 }
 
@@ -18,7 +25,18 @@ export interface App {
 }
 
 export async function createApp(options: AppOptions = {}): Promise<App> {
-  const { dev = process.env.NODE_ENV !== 'production', ssr = true, root = process.cwd(), hmr } = options;
+  const {
+    dev = process.env.NODE_ENV !== 'production',
+    ssr = true,
+    root = process.cwd(),
+    pokeApiBase = process.env.POKEAPI_BASE ?? 'https://pokeapi.co/api/v2',
+    upstreamTimeoutMs = 5000,
+    hmr,
+  } = options;
+
+  // Fresh services (and caches) per app instance, so tests are isolated.
+  const upstream = createUpstream({ baseUrl: pokeApiBase, timeoutMs: upstreamTimeoutMs });
+  const pokemon = createPokemonService(upstream);
 
   const app = express();
   app.disable('x-powered-by');
@@ -33,9 +51,8 @@ export async function createApp(options: AppOptions = {}): Promise<App> {
     }),
   );
 
-  // BFF. Endpoint routers are added in batches 3–5; anything unmatched under
-  // /api gets the shared JSON error (never the HTML page).
-  app.use('/api', apiNotFound, apiErrorHandler);
+  // BFF. Anything unmatched under /api gets the shared JSON error (never the HTML page).
+  app.use('/api', createApiRouter({ pokemon }), apiNotFound, apiErrorHandler);
 
   let close = async () => {};
   if (ssr) close = await mountPages(app, { dev, root, ...(hmr !== undefined ? { hmr } : {}) });

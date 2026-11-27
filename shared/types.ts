@@ -13,3 +13,41 @@ export type ErrorCode =
 export interface ErrorBody {
   error: { code: ErrorCode; message: string };
 }
+
+export interface Ability {
+  name: string;
+  hidden: boolean;
+}
+
+export interface Stat {
+  name: string;
+  value: number;
+}
+
+export interface EvolutionEntry {
+  id: number;
+  name: string;
+}
+
+/** GET /api/pokemon/:idOrName */
+export interface PokemonDetail {
+  id: number;
+  name: string;
+  types: string[];
+  /** metres */
+  height: number;
+  /** kilograms */
+  weight: number;
+  description: string | null;
+  genus: string | null;
+  generation: string;
+  abilities: Ability[];
+  stats: Stat[];
+  evolution: EvolutionEntry[];
+  image: { url: string; width: number; height: number };
+  /**
+   * Additive field (not in the task contract): 96×96 pixel sprites for the
+   * detail page's Front/Back toggle. Absolute GitHub PNG URLs, either may be null.
+   */
+  sprites: { front: string | null; back: string | null };
+}
