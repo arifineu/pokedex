@@ -1,5 +1,6 @@
 import compression from 'compression';
 import express, { type ErrorRequestHandler, type Express } from 'express';
+import { apiErrorHandler, apiNotFound } from './api/errors.js';
 import { mountPages } from './render.js';
 
 export interface AppOptions {
@@ -32,7 +33,9 @@ export async function createApp(options: AppOptions = {}): Promise<App> {
     }),
   );
 
-  // /api/* (BFF) is mounted here from batch 2 on.
+  // BFF. Endpoint routers are added in batches 3–5; anything unmatched under
+  // /api gets the shared JSON error (never the HTML page).
+  app.use('/api', apiNotFound, apiErrorHandler);
 
   let close = async () => {};
   if (ssr) close = await mountPages(app, { dev, root, ...(hmr !== undefined ? { hmr } : {}) });
