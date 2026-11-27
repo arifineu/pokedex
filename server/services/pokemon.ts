@@ -10,6 +10,7 @@ import type {
 import { ApiError } from '../api/errors.js';
 import { createCache, DAY, HOUR } from './cache.js';
 import {
+  findNeighbors,
   idFromUrl,
   rankByName,
   slimPokemon,
@@ -97,6 +98,16 @@ export function createPokemonService(upstream: Upstream) {
     return chainCache.getOrLoad(String(id), () => upstream.fetchJson<RawEvolutionChain>(`/evolution-chain/${id}`));
   };
 
+  /**
+   * All names + ids (~1,300), one upstream call per 24 h. Powers search
+   * (PokéAPI has no search endpoint) and the detail page's prev/next.
+   */
+  const getIndex = () =>
+    indexCache.getOrLoad(
+      'all',
+      async () => toEntries(await upstream.fetchJson<RawNamedList>('/pokemon?limit=100000&offset=0')).results,
+    );
+
   return {
     async list({ limit, offset }: { limit: number; offset: number }): Promise<PokemonListResponse> {
       const page = await listCache.getOrLoad(`${limit}:${offset}`, async () =>
@@ -156,21 +167,18 @@ export function createPokemonService(upstream: Upstream) {
     },
 
     async search(query: string, limit: number): Promise<SearchResponse> {
-      // PokéAPI has no search endpoint: keep the whole name index (~1,300 names) in memory.
-      const index = await indexCache.getOrLoad(
-        'all',
-        async () => toEntries(await upstream.fetchJson<RawNamedList>('/pokemon?limit=100000&offset=0')).results,
-      );
+      const index = await getIndex();
       const data = rankByName(index, query, limit).map((p) => ({ id: p.id, name: p.name, image: imagePath(p.id, 96) }));
       return { data, meta: { query, count: data.length } };
     },
 
     async detail(idOrName: string | number): Promise<PokemonDetail> {
-      // Each step needs the previous response, so these run in sequence.
+      // pokemon → species → chain each need the previous response, so they run in sequence.
       const pokemon = await getPokemon(idOrName);
-      const species = await getSpecies(pokemon.species.url);
+      // The name index (for prev/next) doesn't depend on species, so fetch it alongside.
+      const [species, index] = await Promise.all([getSpecies(pokemon.species.url), getIndex()]);
       const chain = await getChain(species.evolution_chain.url);
-      return toDetail(pokemon, species, chain);
+      return toDetail(pokemon, species, chain, findNeighbors(index, pokemon.id));
     },
   };
 }

@@ -13,6 +13,7 @@ export const pikachuDetail = toDetail(
   readFixture<RawPokemon>('pokemon/pikachu.json'),
   readFixture<RawSpecies>('species/25.json'),
   readFixture<RawEvolutionChain>('evolution-chain/10.json'),
+  { prev: { id: 24, name: 'arbok' }, next: { id: 26, name: 'raichu' } },
 );
 
 const firstPage = readFixture<{ count: number; results: { name: string }[] }>('list-0-20.json');

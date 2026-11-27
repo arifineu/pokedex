@@ -75,6 +75,8 @@ describe('SSR: /pokemon/:name', () => {
     expect(res.text).toContain('Add Pikachu to team');
     expect(res.text).toContain('Base stats');
     expect(res.text).toContain('href="/pokemon/raichu"');
+    expect(res.text).toContain('aria-label="Previous and next Pokémon"');
+    expect(res.text).toContain('href="/pokemon/arbok"');
   });
 
   it('og:url uses the canonical lowercase name', async () => {

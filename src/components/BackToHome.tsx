@@ -21,7 +21,7 @@ export function BackToHome() {
   }, []);
 
   return (
-    <Link to={href} className="btn-pill mb-6 text-sm">
+    <Link to={href} className="btn-pill text-sm">
       <span aria-hidden="true">←</span> Back to Pokédex
     </Link>
   );

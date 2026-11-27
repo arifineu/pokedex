@@ -75,6 +75,9 @@ export interface EvolutionEntry {
   name: string;
 }
 
+/** A Pokémon reference (id + canonical name). */
+export type PokemonRef = EvolutionEntry;
+
 /** GET /api/pokemon/:idOrName */
 export interface PokemonDetail {
   id: number;
@@ -93,6 +96,12 @@ export interface PokemonDetail {
   image: { url: string; width: number; height: number };
   /** Additive field (not in the task contract): powers the detail page's Front/Back toggle. */
   sprites: SpriteSet;
+  /**
+   * Additive field (not in the task contract): previous/next Pokémon for the
+   * detail page's ‹ › buttons. Same group only: National Dex (#1–1025) or
+   * alternate forms (#10001+). null at either end of a group.
+   */
+  neighbors: { prev: PokemonRef | null; next: PokemonRef | null };
 }
 
 /**

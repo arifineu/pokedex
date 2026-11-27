@@ -209,3 +209,51 @@ describe('DetailPage', () => {
     expect(screen.queryByText(/sprite/i)).toBeNull();
   });
 });
+
+describe('PokemonPager (prev / next)', () => {
+  const renderPager = (neighbors: PokemonDetail['neighbors']) =>
+    render(
+      inRouter(
+        <RouteDataContext.Provider value={{ data: { ...pikachuDetail, neighbors } }}>
+          <DetailPage />
+        </RouteDataContext.Provider>,
+      ),
+    );
+
+  it('sits in the back-button row: back link left, prev/next group right', () => {
+    const { container } = renderPager(pikachuDetail.neighbors);
+    const row = container.querySelector('article')!.firstElementChild!;
+    expect(row.className).toContain('justify-between');
+    expect(row.firstElementChild?.textContent).toContain('Back to Pokédex');
+    expect(row.lastElementChild?.getAttribute('aria-label')).toBe('Previous and next Pokémon');
+  });
+
+  it('links to the neighbours by canonical name, with descriptive labels', () => {
+    renderPager(pikachuDetail.neighbors);
+    const nav = within(screen.getByRole('navigation', { name: 'Previous and next Pokémon' }));
+    const prev = nav.getByRole('link', { name: 'Previous Pokémon: Arbok (#024)' });
+    const next = nav.getByRole('link', { name: 'Next Pokémon: Raichu (#026)' });
+    expect(prev.getAttribute('href')).toBe('/pokemon/arbok');
+    expect(next.getAttribute('href')).toBe('/pokemon/raichu');
+    expect([prev.getAttribute('rel'), next.getAttribute('rel')]).toEqual(['prev', 'next']);
+  });
+
+  it('at the start of the Pokédex, "previous" is disabled (not a link) and keeps its slot', () => {
+    renderPager({ prev: null, next: { id: 2, name: 'ivysaur' } });
+    const nav = within(screen.getByRole('navigation', { name: 'Previous and next Pokémon' }));
+    expect(nav.getAllByRole('link')).toHaveLength(1);
+    expect(nav.getByText('No previous Pokémon').parentElement?.getAttribute('aria-disabled')).toBe('true');
+  });
+
+  it('renders the links on the server (works without JS)', () => {
+    const html = renderToString(
+      inRouter(
+        <RouteDataContext.Provider value={{ data: pikachuDetail }}>
+          <DetailPage />
+        </RouteDataContext.Provider>,
+      ),
+    );
+    expect(html).toContain('href="/pokemon/arbok"');
+    expect(html).toContain('href="/pokemon/raichu"');
+  });
+});

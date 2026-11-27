@@ -1,6 +1,14 @@
 // PURE functions: PokéAPI shapes in, BFF DTOs out. No I/O, no caching.
 import { imagePath } from '../../shared/images.js';
-import type { Ability, EvolutionEntry, PokemonDetail, PokemonSummary, SpriteSet, Stat } from '../../shared/types.js';
+import type {
+  Ability,
+  EvolutionEntry,
+  PokemonDetail,
+  PokemonRef,
+  PokemonSummary,
+  SpriteSet,
+  Stat,
+} from '../../shared/types.js';
 
 // ---- Upstream (PokéAPI) shapes: only the fields we read ----
 
@@ -170,6 +178,22 @@ export function slimSpecies(s: RawSpecies): RawSpecies {
   };
 }
 
+/** Alternate forms (megas, regional forms, …) have ids from 10001 up. */
+export const FORM_ID_START = 10001;
+const isForm = (id: number) => id >= FORM_ID_START;
+
+/**
+ * Previous/next entry in the name index (ascending id order), within the same
+ * group: National Dex steps through the National Dex, forms through forms.
+ * So #1025 has no "next" instead of jumping to the first alternate form.
+ */
+export function findNeighbors(index: readonly PokemonRef[], id: number): PokemonDetail['neighbors'] {
+  const i = index.findIndex((e) => e.id === id);
+  if (i === -1) return { prev: null, next: null };
+  const pick = (e: PokemonRef | undefined) => (e && isForm(e.id) === isForm(id) ? { id: e.id, name: e.name } : null);
+  return { prev: pick(index[i - 1]), next: pick(index[i + 1]) };
+}
+
 export function toSummary(p: RawPokemon): PokemonSummary {
   return { id: p.id, name: p.name, types: sortedTypes(p), image: imagePath(p.id, 200) };
 }
@@ -190,7 +214,12 @@ export function rankByName<T extends { name: string }>(items: readonly T[], quer
   return [...prefix, ...contains].slice(0, limit);
 }
 
-export function toDetail(p: RawPokemon, species: RawSpecies, chain: RawEvolutionChain): PokemonDetail {
+export function toDetail(
+  p: RawPokemon,
+  species: RawSpecies,
+  chain: RawEvolutionChain,
+  neighbors: PokemonDetail['neighbors'] = { prev: null, next: null },
+): PokemonDetail {
   return {
     id: p.id,
     name: p.name,
@@ -205,5 +234,6 @@ export function toDetail(p: RawPokemon, species: RawSpecies, chain: RawEvolution
     evolution: flattenEvolution(chain.chain),
     image: { url: imagePath(p.id, 475), width: 475, height: 475 },
     sprites: toSprites(p.sprites),
+    neighbors,
   };
 }

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   cleanFlavorText,
+  findNeighbors,
   decimetresToMetres,
   englishDescription,
   englishGenus,
@@ -213,6 +214,7 @@ describe('toDetail', () => {
         frontAnimated: expect.stringMatching(/\/showdown\/25\.gif$/),
         backAnimated: expect.stringMatching(/\/showdown\/back\/25\.gif$/),
       },
+      neighbors: { prev: null, next: null }, // default when no index is given
     });
     expect(detail.stats).toHaveLength(6);
   });
@@ -236,5 +238,42 @@ describe('search ranking', () => {
 describe('toSummary', () => {
   it('maps to the card shape with a w=200 image', () => {
     expect(toSummary(pikachu)).toEqual({ id: 25, name: 'pikachu', types: ['electric'], image: '/api/images/pokemon/25?w=200' });
+  });
+});
+
+describe('findNeighbors', () => {
+  const index = [
+    { id: 1, name: 'bulbasaur' },
+    { id: 2, name: 'ivysaur' },
+    { id: 1025, name: 'pecharunt' },
+    { id: 10001, name: 'deoxys-attack' },
+    { id: 10002, name: 'deoxys-defense' },
+  ];
+
+  it('returns the previous and next entries', () => {
+    expect(findNeighbors(index, 2)).toEqual({ prev: { id: 1, name: 'bulbasaur' }, next: { id: 1025, name: 'pecharunt' } });
+  });
+
+  it('has no prev for the first and no next for the last entry', () => {
+    expect(findNeighbors(index, 1).prev).toBeNull();
+    expect(findNeighbors(index, 10002).next).toBeNull();
+  });
+
+  it('never crosses between the National Dex and alternate forms', () => {
+    expect(findNeighbors(index, 1025)).toEqual({ prev: { id: 2, name: 'ivysaur' }, next: null });
+    expect(findNeighbors(index, 10001)).toEqual({ prev: null, next: { id: 10002, name: 'deoxys-defense' } });
+  });
+
+  it('returns nulls for an id that is not in the index', () => {
+    expect(findNeighbors(index, 99999)).toEqual({ prev: null, next: null });
+  });
+
+  it('works on the real index: pikachu sits between arbok and raichu', () => {
+    const real = readFixture<{ results: { name: string; url: string }[] }>('name-index.json').results.map((r) => ({
+      id: idFromUrl(r.url),
+      name: r.name,
+    }));
+    expect(findNeighbors(real, 25)).toEqual({ prev: { id: 24, name: 'arbok' }, next: { id: 26, name: 'raichu' } });
+    expect(findNeighbors(real, 1025).next).toBeNull();
   });
 });

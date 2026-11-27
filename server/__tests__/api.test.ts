@@ -50,7 +50,8 @@ describe('GET /api/pokemon/:idOrName', () => {
     });
     expect(res.body.stats).toHaveLength(6);
     // Upstream path: /pokemon/{x} → species (id from species.url) → evolution chain (id from species).
-    expect([...calls.keys()]).toEqual(['/pokemon/pikachu', '/pokemon-species/25', '/evolution-chain/10']);
+    expect([...calls.keys()].sort()).toEqual(['/evolution-chain/10', '/pokemon', '/pokemon-species/25', '/pokemon/pikachu']);
+    expect(res.body.neighbors).toEqual({ prev: { id: 24, name: 'arbok' }, next: { id: 26, name: 'raichu' } });
   });
 
   it('returns sprites with Showdown GIFs and static PNGs (absolute URLs)', async () => {
@@ -88,6 +89,18 @@ describe('GET /api/pokemon/:idOrName', () => {
     expect(res.status).toBe(200);
     expect(res.body.sprites).toEqual({ front: null, back: null, frontAnimated: null, backAnimated: null });
     expect(res.body.evolution).toEqual([{ id: 1007, name: 'koraidon' }]); // species ≠ pokemon id
+  });
+
+  it('neighbors: none before #1; the last National Dex entry does not jump to the forms', async () => {
+    const app = await api();
+    expect((await app.get('/api/pokemon/1')).body.neighbors).toEqual({ prev: null, next: { id: 2, name: 'ivysaur' } });
+    // Forms step through forms (koraidon-limited-build is #10264).
+    const form = (await app.get('/api/pokemon/koraidon-limited-build')).body.neighbors;
+    expect(form.prev.id).toBe(10263);
+    expect(form.next.id).toBe(10265);
+    // The name index is fetched once and shared with search.
+    await app.get('/api/search?q=pika');
+    expect(calls.get('/pokemon')).toBe(1);
   });
 
   it('flattens a branching chain (Eevee → 9 entries)', async () => {

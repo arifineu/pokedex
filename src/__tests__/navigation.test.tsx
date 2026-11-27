@@ -126,6 +126,21 @@ describe('client-side navigation between SSR pages', () => {
     expect(await screen.findByRole('heading', { name: 'Pokémon not found' })).toBeTruthy();
   });
 
+  it('hovering "next" prefetches, so the click renders the next Pokémon immediately', async () => {
+    const detail = vi.fn<ApiClient['detail']>(async () => raichu);
+    const { container } = renderAt('/pokemon/pikachu', fakeApi({ detail }));
+    const next = screen.getByRole('link', { name: /Next Pokémon: Raichu/ });
+    fireEvent.mouseEnter(next);
+    expect(detail).toHaveBeenCalledWith('raichu', expect.anything());
+    await act(async () => {}); // prefetch resolves
+    const watch = watchSkeletons(container);
+    fireEvent.click(next);
+    expect(heading()).toBe('Raichu'); // same render, from the prefetched result
+    expect(detail).toHaveBeenCalledTimes(1);
+    expect(watch.seen.skeleton).toBe(false);
+    watch.stop();
+  });
+
   it('CSR pages switch immediately (nothing to wait for)', async () => {
     renderAt('/pokemon/pikachu', fakeApi());
     fireEvent.click(screen.getByRole('link', { name: 'Team' }));

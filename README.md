@@ -89,7 +89,10 @@ Detail transforms:
 - height dm → m and weight hg → kg, without float noise
 - English flavour text with `\n`/`\f`/soft hyphens cleaned
 - the evolution chain flattened breadth-first, including branches (Eevee → 9 entries)
-- an additive `sprites` field for the Front/Back toggle: animated Pokémon Showdown GIFs (`frontAnimated`, `backAnimated`) with a static 96 px PNG fallback (`front`, `back`). All four are absolute GitHub URLs and may be `null` (many Gen 9 Pokémon have no Showdown GIFs). All contract fields are unchanged.
+- an additive `sprites` field for the Front/Back toggle: animated Pokémon Showdown GIFs (`frontAnimated`, `backAnimated`) with a static 96 px PNG fallback (`front`, `back`). All four are absolute GitHub URLs and may be `null` (many Gen 9 Pokémon have no Showdown GIFs).
+- an additive `neighbors: { prev, next }` field (`{ id, name }` or `null`) for the detail page's ← → buttons, taken from the cached name index (fetched in parallel with the species, and shared with search). Neighbours stay in the same group: the National Dex (#1–1025) or alternate forms (#10001+), so #1025 has no "next" instead of jumping to a mega form.
+
+All contract fields are unchanged.
 
 Integer parameters must be plain decimal digits: `1e1`, `0x10`, `1.5` and empty values are rejected with 400, not silently coerced.
 
@@ -153,7 +156,7 @@ The UI uses **Tailwind CSS v4** (`@tailwindcss/vite`), configured in CSS (no `ta
 ## Testing
 
 ```bash
-npm test     # 275 tests, ~3 s, fully offline
+npm test     # 286 tests, ~3 s, fully offline
 ```
 
 Upstream is mocked with **msw** using recorded, trimmed fixtures in `tests/fixtures/` (refresh with `npm run fixtures:record`, the only script that touches the network). A global setup (`tests/setup.ts`) cuts off any request to a non-loopback host and fails the test that made it. In msw v3, `onUnhandledFrame: 'error'` only logs and the request still goes out, so the setup also errors the request itself. `network-guard.test.ts` checks the guard.
@@ -229,6 +232,7 @@ scripts/           fixture recorder
 - **Home grid images are `loading="lazy"`, as the spec requires, including the first row.** Lighthouse flags the LCP image (a first-row card) as lazy-loaded. Making the first 4 cards eager would likely improve home LCP; I kept the spec's rule.
 - **Animated sprites are GIFs** because Pokémon Showdown only publishes GIFs. They're small, lazy-loaded and never the LCP image (the hero artwork is), and reduced-motion users never download them.
 - **Client navigation keeps the old page for up to 300 ms instead of showing a skeleton immediately.** No skeleton flash on fast connections; on slow ones the skeleton still appears after the delay. A client-side navigation's request isn't aborted when you click elsewhere first; its result is just cached for later.
+- **Prev/next comes from the BFF, not `id ± 1` in the browser.** It needs the neighbours' names for canonical URLs and labels, and the real boundaries (#1, #1025, the forms range). The cost is the name index on a cold detail request: one extra upstream call in parallel, cached for 24 h. Hovering or focusing an arrow prefetches that Pokémon, so the click usually renders immediately.
 - **Page 1 links to `/`, not `/?page=1`.** One canonical URL, and one CDN cache key, for the landing page. Every other page is `/?page=N`.
 - **A page number past the end** (`/?page=999`) renders an empty state ("This page doesn't exist", with a link to the last page) with HTTP 200, not 404.
 

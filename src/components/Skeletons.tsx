@@ -60,7 +60,10 @@ export function DetailSkeleton() {
     <div aria-busy="true" aria-live="polite">
       <LoadingText label="Loading Pokémon…" />
       <div aria-hidden="true">
-        <span className="skeleton mb-6 block h-10 w-48 rounded-full" />
+        <div className="mb-6 flex items-center justify-between gap-3">
+          <span className="skeleton block h-10 w-48 rounded-full" />
+          <span className="skeleton block h-11 w-28 rounded-full sm:w-40" />
+        </div>
         <div className="grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
           <div className="flex flex-col gap-4">
             <div className={clsx(CARD_BOX.frame, 'p-6')}>

@@ -1,5 +1,6 @@
-import { createContext, useContext } from 'react';
+import { createContext, useCallback, useContext } from 'react';
 import type { Location } from 'react-router';
+import { ApiContext } from '../api/context';
 import type { ApiClient } from '../api/types';
 import { matchRoute } from '../routes';
 import { routeKey, toFailure, type LoadResult } from './route-data';
@@ -94,4 +95,22 @@ export function useRouteLoader(): RouteLoader {
   const loader = useContext(RouteLoaderContext);
   if (!loader) throw new Error('RouteLoaderContext is missing');
   return loader;
+}
+
+/**
+ * Warm the route loader for a link target (e.g. on hover/focus), so the click
+ * renders immediately. Same shared, deduplicated load the navigation would start.
+ */
+export function usePrefetch(): (to: string) => void {
+  // Optional nicety: outside the App providers (e.g. isolated component tests) it's a no-op.
+  const api = useContext(ApiContext);
+  const loader = useContext(RouteLoaderContext);
+  return useCallback(
+    (to: string) => {
+      if (!api || !loader) return;
+      const url = new URL(to, 'http://localhost');
+      loadForLocation({ pathname: url.pathname, search: url.search }, api, loader);
+    },
+    [api, loader],
+  );
 }

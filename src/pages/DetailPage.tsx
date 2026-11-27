@@ -3,6 +3,7 @@ import { officialArtworkUrl } from '../../shared/images';
 import type { PokemonDetail } from '../api/types';
 import { BackToHome } from '../components/BackToHome';
 import { EvolutionChain } from '../components/EvolutionChain';
+import { PokemonPager } from '../components/PokemonPager';
 import { SpriteToggle } from '../components/SpriteToggle';
 import { TeamButton } from '../components/TeamButton';
 import { TypeBadges } from '../components/TypeBadges';
@@ -48,7 +49,10 @@ export function DetailPage() {
 
   return (
     <article>
-      <BackToHome />
+      <div className="mb-6 flex items-center justify-between gap-3">
+        <BackToHome />
+        <PokemonPager neighbors={p.neighbors} />
+      </div>
 
       <div className="grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
         <div className="flex flex-col gap-4">
