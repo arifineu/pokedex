@@ -1,6 +1,6 @@
 import { clsx } from 'clsx';
-import { useEffect, type ReactNode } from 'react';
-import { Link, NavLink, useLocation } from 'react-router';
+import type { ReactNode } from 'react';
+import { Link, NavLink } from 'react-router';
 
 const NAV = [
   { to: '/', label: 'Home', end: true },
@@ -8,13 +8,8 @@ const NAV = [
   { to: '/team', label: 'Team', end: false },
 ] as const;
 
-export function Layout({ children }: { children: ReactNode }) {
-  const { pathname } = useLocation();
-  // New page → start at the top (effect: never affects the first render).
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-
+/** `busy`: the next page is loading while the current one stays on screen. */
+export function Layout({ children, busy = false }: { children: ReactNode; busy?: boolean }) {
   return (
     <div className="flex min-h-screen flex-col">
       <a
@@ -59,7 +54,7 @@ export function Layout({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-20">
+      <main id="main" aria-busy={busy || undefined} className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-20">
         {children}
       </main>
 

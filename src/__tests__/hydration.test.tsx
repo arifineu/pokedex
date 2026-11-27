@@ -113,7 +113,8 @@ describe('hydration of SSR pages', () => {
     await act(async () => {
       link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
     });
-    expect(clientApi.detail).toHaveBeenCalledWith('bulbasaur', expect.objectContaining({ signal: expect.any(AbortSignal) }));
+    expect(clientApi.detail).toHaveBeenCalledTimes(1);
+    expect(clientApi.detail.mock.calls[0]?.[0]).toBe('bulbasaur');
     expect(document.title).toBe('Pikachu · Pokédex'); // head() re-applied on navigation
   });
 });

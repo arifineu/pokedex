@@ -51,7 +51,7 @@ How the modes are enforced:
 
 - One route table (`src/routes.ts`) holds each route's path, mode, loader, head tags and skeleton. The server and the client both read it, so the SSR/CSR decision exists in one place only.
 - The root element carries the mode: `<div id="root" data-render-mode="ssr|csr">`. The client entry calls `hydrateRoot` for `ssr` and `createRoot` for `csr`.
-- **SSR:** the server runs the route's loader **in-process** (it calls the BFF services directly, not over HTTP), renders with `renderToString`, and embeds the loader result as `window.__INITIAL_DATA__` (escaped against `</script>` injection). The client consumes that data once during hydration, so there's no refetch and no mismatch. Later client-side navigations fetch from `/api/*` and show a skeleton while loading.
+- **SSR:** the server runs the route's loader **in-process** (it calls the BFF services directly, not over HTTP), renders with `renderToString`, and embeds the loader result as `window.__INITIAL_DATA__` (escaped against `</script>` injection). The client consumes that data once during hydration, so there's no refetch and no mismatch. Later client-side navigations fetch from `/api/*`. The current page stays on screen (with `aria-busy`) until the next page's data arrives. The skeleton appears only if loading takes longer than 300 ms, so fast connections never see a skeleton flash. Recently loaded pages (up to 20, for 5 minutes) reopen instantly. The page scrolls to the top when the new page appears, not on click.
 - **CSR:** the server returns the template with an empty root and calls no services. The pages have explicit loading (skeleton), error (with retry), and empty states.
 - Values that differ between server and browser are kept out of the first render:
   - Team membership comes from `localStorage` via `useSyncExternalStore`, with a server snapshot of "empty team".
@@ -153,7 +153,7 @@ The UI uses **Tailwind CSS v4** (`@tailwindcss/vite`), configured in CSS (no `ta
 ## Testing
 
 ```bash
-npm test     # 264 tests, ~3 s, fully offline
+npm test     # 275 tests, ~3 s, fully offline
 ```
 
 Upstream is mocked with **msw** using recorded, trimmed fixtures in `tests/fixtures/` (refresh with `npm run fixtures:record`, the only script that touches the network). A global setup (`tests/setup.ts`) cuts off any request to a non-loopback host and fails the test that made it. In msw v3, `onUnhandledFrame: 'error'` only logs and the request still goes out, so the setup also errors the request itself. `network-guard.test.ts` checks the guard.
@@ -228,6 +228,7 @@ scripts/           fixture recorder
 - **Scroll fade-in via CSS scroll-driven animations instead of JS.** No JS cost, no hydration risk, and it never hides content on its own. Browsers without support (currently Firefox by default) just show the cards without the animation. A card that is only partly in view stays partly faded until scrolled in. That's the effect working as designed, but it's why Lighthouse reports a colour-contrast failure on the home page (Accessibility 96): it measures badge text mid-fade. At rest, every pairing passes 4.5:1.
 - **Home grid images are `loading="lazy"`, as the spec requires, including the first row.** Lighthouse flags the LCP image (a first-row card) as lazy-loaded. Making the first 4 cards eager would likely improve home LCP; I kept the spec's rule.
 - **Animated sprites are GIFs** because Pokémon Showdown only publishes GIFs. They're small, lazy-loaded and never the LCP image (the hero artwork is), and reduced-motion users never download them.
+- **Client navigation keeps the old page for up to 300 ms instead of showing a skeleton immediately.** No skeleton flash on fast connections; on slow ones the skeleton still appears after the delay. A client-side navigation's request isn't aborted when you click elsewhere first; its result is just cached for later.
 - **Page 1 links to `/`, not `/?page=1`.** One canonical URL, and one CDN cache key, for the landing page. Every other page is `/?page=N`.
 - **A page number past the end** (`/?page=999`) renders an empty state ("This page doesn't exist", with a link to the last page) with HTTP 200, not 404.
 
