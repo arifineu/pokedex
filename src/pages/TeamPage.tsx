@@ -99,7 +99,7 @@ export function TeamPage() {
           <PokemonCard key={m.id} id={m.id} name={m.name} image={m.image} types={m.types} size="sm">
             <button
               type="button"
-              className="btn-pill self-center text-sm"
+              className="btn-pill self-center text-sm cursor-pointer"
               onClick={() => teamStore.remove(m.id)}
             >
               Remove <span className="sr-only">{displayName(m.name)}</span>

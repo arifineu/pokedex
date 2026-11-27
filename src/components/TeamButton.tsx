@@ -18,7 +18,8 @@ export function TeamButton({ id, name }: { id: number; name: string }) {
         onClick={() => (inTeam ? team.remove(id) : team.add(id))}
         disabled={full}
         aria-describedby={full ? 'team-full-hint' : undefined}
-        className={clsx('btn-pill self-start', !inTeam && !full && 'bg-accent')}
+        // enabled: so the full-team (disabled) state keeps btn-pill's cursor-not-allowed.
+        className={clsx('btn-pill self-start enabled:cursor-pointer', !inTeam && !full && 'bg-accent')}
       >
         <span aria-hidden="true">{inTeam ? '−' : '+'}</span>
         {inTeam ? `Remove ${name} from team` : `Add ${name} to team`}
