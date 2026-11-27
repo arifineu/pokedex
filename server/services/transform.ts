@@ -1,6 +1,6 @@
 // PURE functions: PokéAPI shapes in, BFF DTOs out. No I/O, no caching.
 import { imagePath } from '../../shared/images.js';
-import type { Ability, EvolutionEntry, PokemonDetail, Stat } from '../../shared/types.js';
+import type { Ability, EvolutionEntry, PokemonDetail, PokemonSummary, Stat } from '../../shared/types.js';
 
 // ---- Upstream (PokéAPI) shapes: only the fields we read ----
 
@@ -38,6 +38,12 @@ export interface RawChainLink {
 export interface RawEvolutionChain {
   id: number;
   chain: RawChainLink;
+}
+
+/** /pokemon?limit&offset */
+export interface RawNamedList {
+  count: number;
+  results: NamedResource[];
 }
 
 // ---- Helpers ----
@@ -140,6 +146,26 @@ export function slimSpecies(s: RawSpecies): RawSpecies {
     flavor_text_entries: en ? [en] : [],
     evolution_chain: { url: s.evolution_chain.url },
   };
+}
+
+export function toSummary(p: RawPokemon): PokemonSummary {
+  return { id: p.id, name: p.name, types: sortedTypes(p), image: imagePath(p.id, 200) };
+}
+
+/**
+ * Search ranking: prefix matches first, then other substring matches, with
+ * upstream order kept inside each group.
+ */
+export function rankByName<T extends { name: string }>(items: readonly T[], query: string, limit: number): T[] {
+  const prefix: T[] = [];
+  const contains: T[] = [];
+  for (const item of items) {
+    const i = item.name.indexOf(query);
+    if (i === 0) prefix.push(item);
+    else if (i > 0) contains.push(item);
+    if (prefix.length >= limit) break; // enough prefix matches: nothing later can outrank them
+  }
+  return [...prefix, ...contains].slice(0, limit);
 }
 
 export function toDetail(p: RawPokemon, species: RawSpecies, chain: RawEvolutionChain): PokemonDetail {

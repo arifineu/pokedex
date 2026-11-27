@@ -1,0 +1,116 @@
+{
+  "id": 18,
+  "name": "pidgeot",
+  "generation": {
+    "name": "generation-i"
+  },
+  "genera": [
+    {
+      "genus": "とりポケモン",
+      "language": {
+        "name": "ja-hrkt"
+      }
+    },
+    {
+      "genus": "새포켓몬",
+      "language": {
+        "name": "ko"
+      }
+    },
+    {
+      "genus": "鳥寶可夢",
+      "language": {
+        "name": "zh-hant"
+      }
+    },
+    {
+      "genus": "Pokémon Oiseau",
+      "language": {
+        "name": "fr"
+      }
+    },
+    {
+      "genus": "Vogel",
+      "language": {
+        "name": "de"
+      }
+    },
+    {
+      "genus": "Pokémon Pájaro",
+      "language": {
+        "name": "es"
+      }
+    },
+    {
+      "genus": "Pokémon Uccello",
+      "language": {
+        "name": "it"
+      }
+    },
+    {
+      "genus": "Bird Pokémon",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "genus": "とりポケモン",
+      "language": {
+        "name": "ja"
+      }
+    },
+    {
+      "genus": "鸟宝可梦",
+      "language": {
+        "name": "zh-hans"
+      }
+    },
+    {
+      "genus": "Pokémon Pájaro",
+      "language": {
+        "name": "es-419"
+      }
+    }
+  ],
+  "flavor_text_entries": [
+    {
+      "flavor_text": "When hunting, it\nskims the surface\nof water at high\fspeed to pick off\nunwary prey such\nas MAGIKARP.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "When hunting, it\nskims the surface\nof water at high\fspeed to pick off\nunwary prey such\nas MAGIKARP.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "This POKéMON flies\nat Mach 2 speed,\nseeking prey.\fIts large talons\nare feared as\nwicked weapons.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "Its well-developed\nchest muscles make\nit strong enough\fto whip up a gusty\nwindstorm with\njust a few flaps.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "It spreads its\nbeautiful wings\nwide to frighten\fits enemies. It\ncan fly at Mach 2\nspeed.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "Its outstanding\nvision allows it\nto spot splashing\fMAGIKARP, even\nwhile flying at\n3300 feet.",
+      "language": {
+        "name": "en"
+      }
+    }
+  ],
+  "evolution_chain": {
+    "url": "https://pokeapi.co/api/v2/evolution-chain/6/"
+  }
+}

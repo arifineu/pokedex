@@ -1,0 +1,116 @@
+{
+  "id": 15,
+  "name": "beedrill",
+  "generation": {
+    "name": "generation-i"
+  },
+  "genera": [
+    {
+      "genus": "どくばちポケモン",
+      "language": {
+        "name": "ja-hrkt"
+      }
+    },
+    {
+      "genus": "독벌포켓몬",
+      "language": {
+        "name": "ko"
+      }
+    },
+    {
+      "genus": "毒蜂寶可夢",
+      "language": {
+        "name": "zh-hant"
+      }
+    },
+    {
+      "genus": "Pokémon Guêpoison",
+      "language": {
+        "name": "fr"
+      }
+    },
+    {
+      "genus": "Giftbiene",
+      "language": {
+        "name": "de"
+      }
+    },
+    {
+      "genus": "Pokémon Abeja Veneno",
+      "language": {
+        "name": "es"
+      }
+    },
+    {
+      "genus": "Pokémon Velenape",
+      "language": {
+        "name": "it"
+      }
+    },
+    {
+      "genus": "Poison Bee Pokémon",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "genus": "どくばちポケモン",
+      "language": {
+        "name": "ja"
+      }
+    },
+    {
+      "genus": "毒蜂宝可梦",
+      "language": {
+        "name": "zh-hans"
+      }
+    },
+    {
+      "genus": "Pokémon Abeja Veneno",
+      "language": {
+        "name": "es-419"
+      }
+    }
+  ],
+  "flavor_text_entries": [
+    {
+      "flavor_text": "Flies at high\nspeed and attacks\nusing its large\fvenomous stingers\non its forelegs\nand tail.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "Flies at high\nspeed and attacks\nusing its large\fvenomous stingers\non its forelegs\nand tail.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "It has 3 poisonous\nstingers on its\nforelegs and its\ftail. They are\nused to jab its\nenemy repeatedly.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "It can take down\nany opponent with\nits powerful poi­\fson stingers. It\nsometimes attacks\nin swarms.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "It has three\npoison barbs.\nThe barb on its\ftail secretes the\nmost powerful\npoison.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "It uses sharp,\npoisonous stings\nto defeat prey,\fthen takes the\nvictim back to its\nnest for food.",
+      "language": {
+        "name": "en"
+      }
+    }
+  ],
+  "evolution_chain": {
+    "url": "https://pokeapi.co/api/v2/evolution-chain/5/"
+  }
+}

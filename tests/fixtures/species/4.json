@@ -1,0 +1,116 @@
+{
+  "id": 4,
+  "name": "charmander",
+  "generation": {
+    "name": "generation-i"
+  },
+  "genera": [
+    {
+      "genus": "とかげポケモン",
+      "language": {
+        "name": "ja-hrkt"
+      }
+    },
+    {
+      "genus": "도롱뇽포켓몬",
+      "language": {
+        "name": "ko"
+      }
+    },
+    {
+      "genus": "蜥蜴寶可夢",
+      "language": {
+        "name": "zh-hant"
+      }
+    },
+    {
+      "genus": "Pokémon Lézard",
+      "language": {
+        "name": "fr"
+      }
+    },
+    {
+      "genus": "Echsen-Pokémon",
+      "language": {
+        "name": "de"
+      }
+    },
+    {
+      "genus": "Pokémon Lagartija",
+      "language": {
+        "name": "es"
+      }
+    },
+    {
+      "genus": "Pokémon Lucertola",
+      "language": {
+        "name": "it"
+      }
+    },
+    {
+      "genus": "Lizard Pokémon",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "genus": "とかげポケモン",
+      "language": {
+        "name": "ja"
+      }
+    },
+    {
+      "genus": "蜥蜴宝可梦",
+      "language": {
+        "name": "zh-hans"
+      }
+    },
+    {
+      "genus": "Pokémon Lagartija",
+      "language": {
+        "name": "es-419"
+      }
+    }
+  ],
+  "flavor_text_entries": [
+    {
+      "flavor_text": "Obviously prefers\nhot places. When\nit rains, steam\fis said to spout\nfrom the tip of\nits tail.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "Obviously prefers\nhot places. When\nit rains, steam\fis said to spout\nfrom the tip of\nits tail.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "The flame at the\ntip of its tail\nmakes a sound as\fit burns. You can\nonly hear it in\nquiet places.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "The flame on its\ntail shows the\nstrength of its\flife force. If it\nis weak, the flame\nalso burns weakly.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "The flame on its\ntail indicates\nCHARMANDER's life\fforce. If it is\nhealthy, the flame\nburns brightly.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "If it's healthy,\nthe flame on the\ntip of its tail\fwill burn vigor­\nously, even if it\ngets a bit wet.",
+      "language": {
+        "name": "en"
+      }
+    }
+  ],
+  "evolution_chain": {
+    "url": "https://pokeapi.co/api/v2/evolution-chain/2/"
+  }
+}

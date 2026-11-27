@@ -1,0 +1,116 @@
+{
+  "id": 8,
+  "name": "wartortle",
+  "generation": {
+    "name": "generation-i"
+  },
+  "genera": [
+    {
+      "genus": "かめポケモン",
+      "language": {
+        "name": "ja-hrkt"
+      }
+    },
+    {
+      "genus": "거북포켓몬",
+      "language": {
+        "name": "ko"
+      }
+    },
+    {
+      "genus": "龜寶可夢",
+      "language": {
+        "name": "zh-hant"
+      }
+    },
+    {
+      "genus": "Pokémon Tortue",
+      "language": {
+        "name": "fr"
+      }
+    },
+    {
+      "genus": "Kröten-Pokémon",
+      "language": {
+        "name": "de"
+      }
+    },
+    {
+      "genus": "Pokémon Tortuga",
+      "language": {
+        "name": "es"
+      }
+    },
+    {
+      "genus": "Pokémon Tartaruga",
+      "language": {
+        "name": "it"
+      }
+    },
+    {
+      "genus": "Turtle Pokémon",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "genus": "かめポケモン",
+      "language": {
+        "name": "ja"
+      }
+    },
+    {
+      "genus": "龟宝可梦",
+      "language": {
+        "name": "zh-hans"
+      }
+    },
+    {
+      "genus": "Pokémon Tortuga",
+      "language": {
+        "name": "es-419"
+      }
+    }
+  ],
+  "flavor_text_entries": [
+    {
+      "flavor_text": "Often hides in\nwater to stalk\nunwary prey. For\fswimming fast, it\nmoves its ears to\nmaintain balance.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "Often hides in\nwater to stalk\nunwary prey. For\fswimming fast, it\nmoves its ears to\nmaintain balance.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "When tapped, this\nPOKéMON will pull\nin its head, but\fits tail will\nstill stick out a\nlittle bit.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "It is recognized\nas a symbol of\nlongevity. If its\fshell has algae on\nit, that WARTORTLE\nis very old.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "It cleverly con­\ntrols its furry\nears and tail to\fmaintain its\nbalance while\nswimming.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "Its long, furry\ntail is a symbol\nof longevity,\fmaking it quite\npopular among\nolder people.",
+      "language": {
+        "name": "en"
+      }
+    }
+  ],
+  "evolution_chain": {
+    "url": "https://pokeapi.co/api/v2/evolution-chain/3/"
+  }
+}

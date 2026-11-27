@@ -1,0 +1,116 @@
+{
+  "id": 17,
+  "name": "pidgeotto",
+  "generation": {
+    "name": "generation-i"
+  },
+  "genera": [
+    {
+      "genus": "とりポケモン",
+      "language": {
+        "name": "ja-hrkt"
+      }
+    },
+    {
+      "genus": "새포켓몬",
+      "language": {
+        "name": "ko"
+      }
+    },
+    {
+      "genus": "鳥寶可夢",
+      "language": {
+        "name": "zh-hant"
+      }
+    },
+    {
+      "genus": "Pokémon Oiseau",
+      "language": {
+        "name": "fr"
+      }
+    },
+    {
+      "genus": "Vogel",
+      "language": {
+        "name": "de"
+      }
+    },
+    {
+      "genus": "Pokémon Pájaro",
+      "language": {
+        "name": "es"
+      }
+    },
+    {
+      "genus": "Pokémon Uccello",
+      "language": {
+        "name": "it"
+      }
+    },
+    {
+      "genus": "Bird Pokémon",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "genus": "とりポケモン",
+      "language": {
+        "name": "ja"
+      }
+    },
+    {
+      "genus": "鸟宝可梦",
+      "language": {
+        "name": "zh-hans"
+      }
+    },
+    {
+      "genus": "Pokémon Pájaro",
+      "language": {
+        "name": "es-419"
+      }
+    }
+  ],
+  "flavor_text_entries": [
+    {
+      "flavor_text": "Very protective\nof its sprawling\nterritorial area,\fthis POKéMON will\nfiercely peck at\nany intruder.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "Very protective\nof its sprawling\nterritorial area,\fthis POKéMON will\nfiercely peck at\nany intruder.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "This POKéMON is\nfull of vitality.\nIt constantly\fflies around its\nlarge territory in\nsearch of prey.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "It has outstanding\nvision. However\nhigh it flies, it\fis able to distin­\nguish the move­\nments of its prey.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "It immobilizes its\nprey using well-\ndeveloped claws,\fthen carries the\nprey more than 60\nmiles to its nest.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "It slowly flies in\na circular pat­\ntern, all the\fwhile keeping a\nsharp lookout for\nprey.",
+      "language": {
+        "name": "en"
+      }
+    }
+  ],
+  "evolution_chain": {
+    "url": "https://pokeapi.co/api/v2/evolution-chain/6/"
+  }
+}

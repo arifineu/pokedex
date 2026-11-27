@@ -38,6 +38,18 @@ function fixture(path: string) {
 }
 
 export const handlers: RequestHandler[] = [
+  http.get(`${POKEAPI}/pokemon`, ({ request }) => {
+    countCall(request.url);
+    const url = new URL(request.url);
+    const limit = Number(url.searchParams.get('limit') ?? 20);
+    const offset = Number(url.searchParams.get('offset') ?? 0);
+    if (limit === 100000) return fixture('name-index.json');
+    if (limit === 20 && offset === 0) return fixture('list-0-20.json');
+    // Other pages: slice the recorded name index (same shape as upstream).
+    const index = readFixture<{ count: number; results: unknown[] }>('name-index.json');
+    return HttpResponse.json({ count: index.count, results: index.results.slice(offset, offset + limit) });
+  }),
+
   http.get(`${POKEAPI}/pokemon/:idOrName`, ({ request, params }) => {
     countCall(request.url);
     const data = pokemonByKey.get(String(params.idOrName));

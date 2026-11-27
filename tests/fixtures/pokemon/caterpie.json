@@ -1,0 +1,76 @@
+{
+  "id": 10,
+  "name": "caterpie",
+  "height": 3,
+  "weight": 29,
+  "types": [
+    {
+      "slot": 1,
+      "type": {
+        "name": "bug"
+      }
+    }
+  ],
+  "abilities": [
+    {
+      "slot": 1,
+      "is_hidden": false,
+      "ability": {
+        "name": "shield-dust"
+      }
+    },
+    {
+      "slot": 3,
+      "is_hidden": true,
+      "ability": {
+        "name": "run-away"
+      }
+    }
+  ],
+  "stats": [
+    {
+      "base_stat": 45,
+      "stat": {
+        "name": "hp"
+      }
+    },
+    {
+      "base_stat": 30,
+      "stat": {
+        "name": "attack"
+      }
+    },
+    {
+      "base_stat": 35,
+      "stat": {
+        "name": "defense"
+      }
+    },
+    {
+      "base_stat": 20,
+      "stat": {
+        "name": "special-attack"
+      }
+    },
+    {
+      "base_stat": 20,
+      "stat": {
+        "name": "special-defense"
+      }
+    },
+    {
+      "base_stat": 45,
+      "stat": {
+        "name": "speed"
+      }
+    }
+  ],
+  "sprites": {
+    "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10.png",
+    "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10.png"
+  },
+  "species": {
+    "name": "caterpie",
+    "url": "https://pokeapi.co/api/v2/pokemon-species/10/"
+  }
+}

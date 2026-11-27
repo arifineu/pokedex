@@ -47,8 +47,21 @@ const trimChain = (link) => ({
 
 for (const dir of ['pokemon', 'species', 'evolution-chain']) await mkdir(new URL(`${dir}/`, OUT), { recursive: true });
 
+// List: first page + the full name index (search). Raw per-item responses for page 1 (types).
+const list = await get('/pokemon?limit=20&offset=0');
+await write('list-0-20.json', list);
+const index = await get('/pokemon?limit=100000&offset=0');
+await writeFile(new URL('name-index.json', OUT), JSON.stringify(index) + '\n');
+
 // Detail: Pikachu line (linear chain), Eevee (branching), and a form with no sprites at all.
-const pokemon = ['pikachu', 'pichu', 'raichu', 'eevee', 'koraidon-limited-build'];
+const pokemon = [
+  ...list.results.map((r) => r.name),
+  'pikachu',
+  'pichu',
+  'raichu',
+  'eevee',
+  'koraidon-limited-build',
+];
 const speciesIds = new Set();
 for (const name of pokemon) {
   const p = await get(`/pokemon/${name}`);

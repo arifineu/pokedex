@@ -1,0 +1,69 @@
+{
+  "id": 11,
+  "name": "metapod",
+  "height": 7,
+  "weight": 99,
+  "types": [
+    {
+      "slot": 1,
+      "type": {
+        "name": "bug"
+      }
+    }
+  ],
+  "abilities": [
+    {
+      "slot": 1,
+      "is_hidden": false,
+      "ability": {
+        "name": "shed-skin"
+      }
+    }
+  ],
+  "stats": [
+    {
+      "base_stat": 50,
+      "stat": {
+        "name": "hp"
+      }
+    },
+    {
+      "base_stat": 20,
+      "stat": {
+        "name": "attack"
+      }
+    },
+    {
+      "base_stat": 55,
+      "stat": {
+        "name": "defense"
+      }
+    },
+    {
+      "base_stat": 25,
+      "stat": {
+        "name": "special-attack"
+      }
+    },
+    {
+      "base_stat": 25,
+      "stat": {
+        "name": "special-defense"
+      }
+    },
+    {
+      "base_stat": 30,
+      "stat": {
+        "name": "speed"
+      }
+    }
+  ],
+  "sprites": {
+    "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/11.png",
+    "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/11.png"
+  },
+  "species": {
+    "name": "metapod",
+    "url": "https://pokeapi.co/api/v2/pokemon-species/11/"
+  }
+}

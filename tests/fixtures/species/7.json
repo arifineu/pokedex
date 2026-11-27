@@ -1,0 +1,116 @@
+{
+  "id": 7,
+  "name": "squirtle",
+  "generation": {
+    "name": "generation-i"
+  },
+  "genera": [
+    {
+      "genus": "かめのこポケモン",
+      "language": {
+        "name": "ja-hrkt"
+      }
+    },
+    {
+      "genus": "꼬마거북포켓몬",
+      "language": {
+        "name": "ko"
+      }
+    },
+    {
+      "genus": "小龜寶可夢",
+      "language": {
+        "name": "zh-hant"
+      }
+    },
+    {
+      "genus": "Pokémon Minitortue",
+      "language": {
+        "name": "fr"
+      }
+    },
+    {
+      "genus": "Minikröten-Pokémon",
+      "language": {
+        "name": "de"
+      }
+    },
+    {
+      "genus": "Pokémon Tortuguita",
+      "language": {
+        "name": "es"
+      }
+    },
+    {
+      "genus": "Pokémon Tartaghina",
+      "language": {
+        "name": "it"
+      }
+    },
+    {
+      "genus": "Tiny Turtle Pokémon",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "genus": "かめのこポケモン",
+      "language": {
+        "name": "ja"
+      }
+    },
+    {
+      "genus": "小龟宝可梦",
+      "language": {
+        "name": "zh-hans"
+      }
+    },
+    {
+      "genus": "Pokémon Tortuguita",
+      "language": {
+        "name": "es-419"
+      }
+    }
+  ],
+  "flavor_text_entries": [
+    {
+      "flavor_text": "After birth, its\nback swells and\nhardens into a\fshell. Powerfully\nsprays foam from\nits mouth.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "After birth, its\nback swells and\nhardens into a\fshell. Powerfully\nsprays foam from\nits mouth.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "Shoots water at\nprey while in the\nwater.\fWithdraws into\nits shell when in\ndanger.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "The shell is soft\nwhen it is born.\nIt soon becomes so\fresilient, prod­\nding fingers will\nbounce off it.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "The shell, which\nhardens soon after\nit is born, is\fresilient. If you\npoke it, it will\nbounce back out.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "When it feels\nthreatened, it\ndraws its legs\finside its shell\nand sprays water\nfrom its mouth.",
+      "language": {
+        "name": "en"
+      }
+    }
+  ],
+  "evolution_chain": {
+    "url": "https://pokeapi.co/api/v2/evolution-chain/3/"
+  }
+}

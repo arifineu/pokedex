@@ -7,10 +7,12 @@ import {
   flattenEvolution,
   hectogramsToKg,
   idFromUrl,
+  rankByName,
   slimPokemon,
   toAbilities,
   toDetail,
   toSprites,
+  toSummary,
   type RawChainLink,
   type RawEvolutionChain,
   type RawPokemon,
@@ -177,5 +179,26 @@ describe('toDetail', () => {
       sprites: { front: expect.stringMatching(/\/25\.png$/), back: expect.stringMatching(/\/back\/25\.png$/) },
     });
     expect(detail.stats).toHaveLength(6);
+  });
+});
+
+describe('search ranking', () => {
+  const items = ['charmander', 'bulbasaur', 'pikachu', 'charizard', 'raichu', 'chimchar'].map((name) => ({ name }));
+
+  it('puts prefix matches first, then substring matches, keeping upstream order', () => {
+    expect(rankByName(items, 'char', 10).map((i) => i.name)).toEqual(['charmander', 'charizard', 'chimchar']);
+    expect(rankByName(items, 'chu', 10).map((i) => i.name)).toEqual(['pikachu', 'raichu']);
+  });
+
+  it('applies the limit after ranking', () => {
+    expect(rankByName(items, 'char', 2).map((i) => i.name)).toEqual(['charmander', 'charizard']);
+    // "ch": 3 prefix matches, then substring matches (pikachu, raichu) fill up to the limit.
+    expect(rankByName(items, 'ch', 4).map((i) => i.name)).toEqual(['charmander', 'charizard', 'chimchar', 'pikachu']);
+  });
+});
+
+describe('toSummary', () => {
+  it('maps to the card shape with a w=200 image', () => {
+    expect(toSummary(pikachu)).toEqual({ id: 25, name: 'pikachu', types: ['electric'], image: '/api/images/pokemon/25?w=200' });
   });
 });

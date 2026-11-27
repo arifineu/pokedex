@@ -1,0 +1,18 @@
+{
+  "id": 7,
+  "chain": {
+    "species": {
+      "name": "rattata",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/19/"
+    },
+    "evolves_to": [
+      {
+        "species": {
+          "name": "raticate",
+          "url": "https://pokeapi.co/api/v2/pokemon-species/20/"
+        },
+        "evolves_to": []
+      }
+    ]
+  }
+}

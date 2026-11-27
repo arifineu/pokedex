@@ -1,0 +1,116 @@
+{
+  "id": 9,
+  "name": "blastoise",
+  "generation": {
+    "name": "generation-i"
+  },
+  "genera": [
+    {
+      "genus": "こうらポケモン",
+      "language": {
+        "name": "ja-hrkt"
+      }
+    },
+    {
+      "genus": "껍질포켓몬",
+      "language": {
+        "name": "ko"
+      }
+    },
+    {
+      "genus": "甲殼寶可夢",
+      "language": {
+        "name": "zh-hant"
+      }
+    },
+    {
+      "genus": "Pokémon Carapace",
+      "language": {
+        "name": "fr"
+      }
+    },
+    {
+      "genus": "Panzertier-Pokémon",
+      "language": {
+        "name": "de"
+      }
+    },
+    {
+      "genus": "Pokémon Armazón",
+      "language": {
+        "name": "es"
+      }
+    },
+    {
+      "genus": "Pokémon Crostaceo",
+      "language": {
+        "name": "it"
+      }
+    },
+    {
+      "genus": "Shellfish Pokémon",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "genus": "こうらポケモン",
+      "language": {
+        "name": "ja"
+      }
+    },
+    {
+      "genus": "甲壳宝可梦",
+      "language": {
+        "name": "zh-hans"
+      }
+    },
+    {
+      "genus": "Pokémon Armazón",
+      "language": {
+        "name": "es-419"
+      }
+    }
+  ],
+  "flavor_text_entries": [
+    {
+      "flavor_text": "A brutal POKéMON\nwith pressurized\nwater jets on its\fshell. They are\nused for high\nspeed tackles.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "A brutal POKéMON\nwith pressurized\nwater jets on its\fshell. They are\nused for high\nspeed tackles.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "Once it takes aim\nat its enemy, it\nblasts out water\fwith even more\nforce than a fire\nhose.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "It deliberately\nmakes itself heavy\nso it can with­\fstand the recoil\nof the water jets\nit fires.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "The rocket cannons\non its shell fire\njets of water\fcapable of punch­\ning holes through\nthick steel.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "It firmly plants\nits feet on the\nground before\fshooting water\nfrom the jets on\nits back.",
+      "language": {
+        "name": "en"
+      }
+    }
+  ],
+  "evolution_chain": {
+    "url": "https://pokeapi.co/api/v2/evolution-chain/3/"
+  }
+}

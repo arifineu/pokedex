@@ -1,0 +1,116 @@
+{
+  "id": 11,
+  "name": "metapod",
+  "generation": {
+    "name": "generation-i"
+  },
+  "genera": [
+    {
+      "genus": "さなぎポケモン",
+      "language": {
+        "name": "ja-hrkt"
+      }
+    },
+    {
+      "genus": "번데기포켓몬",
+      "language": {
+        "name": "ko"
+      }
+    },
+    {
+      "genus": "蛹寶可夢",
+      "language": {
+        "name": "zh-hant"
+      }
+    },
+    {
+      "genus": "Pokémon Cocon",
+      "language": {
+        "name": "fr"
+      }
+    },
+    {
+      "genus": "Kokon-Pokémon",
+      "language": {
+        "name": "de"
+      }
+    },
+    {
+      "genus": "Pokémon Capullo",
+      "language": {
+        "name": "es"
+      }
+    },
+    {
+      "genus": "Pokémon Bozzolo",
+      "language": {
+        "name": "it"
+      }
+    },
+    {
+      "genus": "Cocoon Pokémon",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "genus": "さなぎポケモン",
+      "language": {
+        "name": "ja"
+      }
+    },
+    {
+      "genus": "蛹宝可梦",
+      "language": {
+        "name": "zh-hans"
+      }
+    },
+    {
+      "genus": "Pokémon Capullo",
+      "language": {
+        "name": "es-419"
+      }
+    }
+  ],
+  "flavor_text_entries": [
+    {
+      "flavor_text": "This POKéMON is\nvulnerable to\nattack while its\fshell is soft,\nexposing its weak\nand tender body.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "This POKéMON is\nvulnerable to\nattack while its\fshell is soft,\nexposing its weak\nand tender body.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "Hardens its shell\nto protect itself.\nHowever, a large\fimpact may cause\nit to pop out of\nits shell.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "Inside the shell,\nit is soft and\nweak as it pre­\fpares to evolve.\nIt stays motion­\nless in the shell.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "It prepares for\nevolution by har­\ndening its shell\fas much as possi­\nble to protect its\nsoft body.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "This is its pre-\nevolved form. At\nthis stage, it can\fonly harden, so it\nremains motionless\nto avoid attack.",
+      "language": {
+        "name": "en"
+      }
+    }
+  ],
+  "evolution_chain": {
+    "url": "https://pokeapi.co/api/v2/evolution-chain/4/"
+  }
+}

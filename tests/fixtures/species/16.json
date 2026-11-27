@@ -1,0 +1,116 @@
+{
+  "id": 16,
+  "name": "pidgey",
+  "generation": {
+    "name": "generation-i"
+  },
+  "genera": [
+    {
+      "genus": "ことりポケモン",
+      "language": {
+        "name": "ja-hrkt"
+      }
+    },
+    {
+      "genus": "아기새포켓몬",
+      "language": {
+        "name": "ko"
+      }
+    },
+    {
+      "genus": "小鳥寶可夢",
+      "language": {
+        "name": "zh-hant"
+      }
+    },
+    {
+      "genus": "Pokémon Minoiseau",
+      "language": {
+        "name": "fr"
+      }
+    },
+    {
+      "genus": "Kleinvogel",
+      "language": {
+        "name": "de"
+      }
+    },
+    {
+      "genus": "Pokémon Pajarito",
+      "language": {
+        "name": "es"
+      }
+    },
+    {
+      "genus": "Pokémon Uccellino",
+      "language": {
+        "name": "it"
+      }
+    },
+    {
+      "genus": "Tiny Bird Pokémon",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "genus": "ことりポケモン",
+      "language": {
+        "name": "ja"
+      }
+    },
+    {
+      "genus": "小鸟宝可梦",
+      "language": {
+        "name": "zh-hans"
+      }
+    },
+    {
+      "genus": "Pokémon Pajarito",
+      "language": {
+        "name": "es-419"
+      }
+    }
+  ],
+  "flavor_text_entries": [
+    {
+      "flavor_text": "A common sight in\nforests and woods.\nIt flaps its\fwings at ground\nlevel to kick up\nblinding sand.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "A common sight in\nforests and woods.\nIt flaps its\fwings at ground\nlevel to kick up\nblinding sand.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "Very docile. If\nattacked, it will\noften kick up\fsand to protect\nitself rather\nthan fight back.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "It usually hides\nin tall grass. Be­\ncause it dislikes\ffighting, it pro­\ntects itself by\nkicking up sand.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "Common in grassy\nareas and forests,\nit is very docile\fand will chase off\nenemies by flap­\nping up sand.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "It rapidly flaps\nits wings in the\ngrass, stirring up\fa dust cloud that\ndrives insect prey\nout into the open.",
+      "language": {
+        "name": "en"
+      }
+    }
+  ],
+  "evolution_chain": {
+    "url": "https://pokeapi.co/api/v2/evolution-chain/6/"
+  }
+}

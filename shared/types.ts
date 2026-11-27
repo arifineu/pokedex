@@ -14,6 +14,52 @@ export interface ErrorBody {
   error: { code: ErrorCode; message: string };
 }
 
+/** Card shape used by list and batch. */
+export interface PokemonSummary {
+  id: number;
+  name: string;
+  types: string[];
+  /** BFF WebP, w=200 */
+  image: string;
+}
+
+export interface Pagination {
+  limit: number;
+  offset: number;
+  /** Upstream `count`. */
+  total: number;
+  /** null past the end. */
+  nextOffset: number | null;
+  /** null at offset 0; never negative. */
+  prevOffset: number | null;
+}
+
+/** GET /api/pokemon?limit&offset */
+export interface PokemonListResponse {
+  data: PokemonSummary[];
+  pagination: Pagination;
+}
+
+/** GET /api/pokemon/batch?ids= */
+export interface BatchResponse {
+  data: PokemonSummary[];
+  /** Requested ids that don't exist upstream. */
+  notFound: number[];
+}
+
+export interface SearchResult {
+  id: number;
+  name: string;
+  /** BFF WebP, w=96 */
+  image: string;
+}
+
+/** GET /api/search?q&limit */
+export interface SearchResponse {
+  data: SearchResult[];
+  meta: { query: string; count: number };
+}
+
 export interface Ability {
   name: string;
   hidden: boolean;

@@ -1,0 +1,116 @@
+{
+  "id": 12,
+  "name": "butterfree",
+  "generation": {
+    "name": "generation-i"
+  },
+  "genera": [
+    {
+      "genus": "ちょうちょポケモン",
+      "language": {
+        "name": "ja-hrkt"
+      }
+    },
+    {
+      "genus": "나비포켓몬",
+      "language": {
+        "name": "ko"
+      }
+    },
+    {
+      "genus": "蝴蝶寶可夢",
+      "language": {
+        "name": "zh-hant"
+      }
+    },
+    {
+      "genus": "Pokémon Papillon",
+      "language": {
+        "name": "fr"
+      }
+    },
+    {
+      "genus": "Falter-Pokémon",
+      "language": {
+        "name": "de"
+      }
+    },
+    {
+      "genus": "Pokémon Mariposa",
+      "language": {
+        "name": "es"
+      }
+    },
+    {
+      "genus": "Pokémon Farfalla",
+      "language": {
+        "name": "it"
+      }
+    },
+    {
+      "genus": "Butterfly Pokémon",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "genus": "ちょうちょポケモン",
+      "language": {
+        "name": "ja"
+      }
+    },
+    {
+      "genus": "蝴蝶宝可梦",
+      "language": {
+        "name": "zh-hans"
+      }
+    },
+    {
+      "genus": "Pokémon Mariposa",
+      "language": {
+        "name": "es-419"
+      }
+    }
+  ],
+  "flavor_text_entries": [
+    {
+      "flavor_text": "In battle, it\nflaps its wings\nat high speed to\frelease highly\ntoxic dust into\nthe air.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "In battle, it\nflaps its wings\nat high speed to\frelease highly\ntoxic dust into\nthe air.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "Its wings, covered\nwith poisonous\npowders, repel\fwater. This\nallows it to fly\nin the rain.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "It collects honey\nevery day. It rubs\nhoney onto the\fhairs on its legs\nto carry it back\nto its nest.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "Water-repellent\npowder on its\nwings enables it\fto collect honey,\neven in the heav­\niest of rains.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "It flits from\nflower to flower,\ncollecting honey.\fIt can even\nidentify distant\nflowers in bloom.",
+      "language": {
+        "name": "en"
+      }
+    }
+  ],
+  "evolution_chain": {
+    "url": "https://pokeapi.co/api/v2/evolution-chain/4/"
+  }
+}

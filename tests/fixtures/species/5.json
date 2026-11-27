@@ -1,0 +1,116 @@
+{
+  "id": 5,
+  "name": "charmeleon",
+  "generation": {
+    "name": "generation-i"
+  },
+  "genera": [
+    {
+      "genus": "かえんポケモン",
+      "language": {
+        "name": "ja-hrkt"
+      }
+    },
+    {
+      "genus": "화염포켓몬",
+      "language": {
+        "name": "ko"
+      }
+    },
+    {
+      "genus": "火焰寶可夢",
+      "language": {
+        "name": "zh-hant"
+      }
+    },
+    {
+      "genus": "Pokémon Flamme",
+      "language": {
+        "name": "fr"
+      }
+    },
+    {
+      "genus": "Flammen-Pokémon",
+      "language": {
+        "name": "de"
+      }
+    },
+    {
+      "genus": "Pokémon Llama",
+      "language": {
+        "name": "es"
+      }
+    },
+    {
+      "genus": "Pokémon Fiamma",
+      "language": {
+        "name": "it"
+      }
+    },
+    {
+      "genus": "Flame Pokémon",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "genus": "かえんポケモン",
+      "language": {
+        "name": "ja"
+      }
+    },
+    {
+      "genus": "火焰宝可梦",
+      "language": {
+        "name": "zh-hans"
+      }
+    },
+    {
+      "genus": "Pokémon Llama",
+      "language": {
+        "name": "es-419"
+      }
+    }
+  ],
+  "flavor_text_entries": [
+    {
+      "flavor_text": "When it swings\nits burning tail,\nit elevates the\ftemperature to\nunbearably high\nlevels.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "When it swings\nits burning tail,\nit elevates the\ftemperature to\nunbearably high\nlevels.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "Tough fights could\nexcite this\nPOKéMON. When\fexcited, it may\nblow out bluish-\nwhite flames.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "It is very hot­\nheaded by nature,\nso it constantly\fseeks opponents.\nIt calms down only\nwhen it wins.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "It has a barbaric\nnature. In battle,\nit whips its\ffiery tail around\nand slashes away\nwith sharp claws.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "If it becomes\nagitated during\nbattle, it spouts\fintense flames,\nincinerating its\nsurroundings.",
+      "language": {
+        "name": "en"
+      }
+    }
+  ],
+  "evolution_chain": {
+    "url": "https://pokeapi.co/api/v2/evolution-chain/2/"
+  }
+}

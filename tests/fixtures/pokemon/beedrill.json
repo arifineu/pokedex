@@ -1,0 +1,82 @@
+{
+  "id": 15,
+  "name": "beedrill",
+  "height": 10,
+  "weight": 295,
+  "types": [
+    {
+      "slot": 1,
+      "type": {
+        "name": "bug"
+      }
+    },
+    {
+      "slot": 2,
+      "type": {
+        "name": "poison"
+      }
+    }
+  ],
+  "abilities": [
+    {
+      "slot": 1,
+      "is_hidden": false,
+      "ability": {
+        "name": "swarm"
+      }
+    },
+    {
+      "slot": 3,
+      "is_hidden": true,
+      "ability": {
+        "name": "sniper"
+      }
+    }
+  ],
+  "stats": [
+    {
+      "base_stat": 65,
+      "stat": {
+        "name": "hp"
+      }
+    },
+    {
+      "base_stat": 90,
+      "stat": {
+        "name": "attack"
+      }
+    },
+    {
+      "base_stat": 40,
+      "stat": {
+        "name": "defense"
+      }
+    },
+    {
+      "base_stat": 45,
+      "stat": {
+        "name": "special-attack"
+      }
+    },
+    {
+      "base_stat": 80,
+      "stat": {
+        "name": "special-defense"
+      }
+    },
+    {
+      "base_stat": 75,
+      "stat": {
+        "name": "speed"
+      }
+    }
+  ],
+  "sprites": {
+    "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/15.png",
+    "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/15.png"
+  },
+  "species": {
+    "name": "beedrill",
+    "url": "https://pokeapi.co/api/v2/pokemon-species/15/"
+  }
+}

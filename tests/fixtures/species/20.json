@@ -1,0 +1,116 @@
+{
+  "id": 20,
+  "name": "raticate",
+  "generation": {
+    "name": "generation-i"
+  },
+  "genera": [
+    {
+      "genus": "ねずみポケモン",
+      "language": {
+        "name": "ja-hrkt"
+      }
+    },
+    {
+      "genus": "쥐포켓몬",
+      "language": {
+        "name": "ko"
+      }
+    },
+    {
+      "genus": "鼠寶可夢",
+      "language": {
+        "name": "zh-hant"
+      }
+    },
+    {
+      "genus": "Pokémon Souris",
+      "language": {
+        "name": "fr"
+      }
+    },
+    {
+      "genus": "Maus",
+      "language": {
+        "name": "de"
+      }
+    },
+    {
+      "genus": "Pokémon Ratón",
+      "language": {
+        "name": "es"
+      }
+    },
+    {
+      "genus": "Pokémon Topo",
+      "language": {
+        "name": "it"
+      }
+    },
+    {
+      "genus": "Mouse Pokémon",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "genus": "ねずみポケモン",
+      "language": {
+        "name": "ja"
+      }
+    },
+    {
+      "genus": "鼠宝可梦",
+      "language": {
+        "name": "zh-hans"
+      }
+    },
+    {
+      "genus": "Pokémon Ratón",
+      "language": {
+        "name": "es-419"
+      }
+    }
+  ],
+  "flavor_text_entries": [
+    {
+      "flavor_text": "It uses its whis­\nkers to maintain\nits balance.\fIt apparently\nslows down if\nthey are cut off.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "It uses its whis­\nkers to maintain\nits balance.\fIt apparently\nslows down if\nthey are cut off.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "Its hind feet are\nwebbed. They act\nas flippers, so\fit can swim in\nrivers and hunt\nfor prey.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "Gnaws on anything\nwith its tough\nfangs. It can even\ftopple concrete\nbuildings by gnaw­\ning on them.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "Its whiskers help\nit to maintain\nbalance. Its fangs\fnever stop grow­\ning, so it gnaws\nto pare them down.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "The webs on its\nhind legs enable\nit to cross\frivers. It search­\nes wide areas for\nfood.",
+      "language": {
+        "name": "en"
+      }
+    }
+  ],
+  "evolution_chain": {
+    "url": "https://pokeapi.co/api/v2/evolution-chain/7/"
+  }
+}

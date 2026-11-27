@@ -1,0 +1,116 @@
+{
+  "id": 10,
+  "name": "caterpie",
+  "generation": {
+    "name": "generation-i"
+  },
+  "genera": [
+    {
+      "genus": "いもむしポケモン",
+      "language": {
+        "name": "ja-hrkt"
+      }
+    },
+    {
+      "genus": "애벌레포켓몬",
+      "language": {
+        "name": "ko"
+      }
+    },
+    {
+      "genus": "蟲寶寶寶可夢",
+      "language": {
+        "name": "zh-hant"
+      }
+    },
+    {
+      "genus": "Pokémon Ver",
+      "language": {
+        "name": "fr"
+      }
+    },
+    {
+      "genus": "Wurm-Pokémon",
+      "language": {
+        "name": "de"
+      }
+    },
+    {
+      "genus": "Pokémon Gusano",
+      "language": {
+        "name": "es"
+      }
+    },
+    {
+      "genus": "Pokémon Baco",
+      "language": {
+        "name": "it"
+      }
+    },
+    {
+      "genus": "Worm Pokémon",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "genus": "いもむしポケモン",
+      "language": {
+        "name": "ja"
+      }
+    },
+    {
+      "genus": "虫宝宝宝可梦",
+      "language": {
+        "name": "zh-hans"
+      }
+    },
+    {
+      "genus": "Pokémon Gusano",
+      "language": {
+        "name": "es-419"
+      }
+    }
+  ],
+  "flavor_text_entries": [
+    {
+      "flavor_text": "Its short feet\nare tipped with\nsuction pads that\fenable it to\ntirelessly climb\nslopes and walls.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "Its short feet\nare tipped with\nsuction pads that\fenable it to\ntirelessly climb\nslopes and walls.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "If you touch the\nfeeler on top of\nits head, it will\frelease a horrible\nstink to protect\nitself.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "For protection, it\nreleases a horri­\nble stench from\fthe antenna on its\nhead to drive away\nenemies.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "Its feet have\nsuction cups\ndesigned to stick\fto any surface. It\ntenaciously climbs\ntrees to forage.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "It crawls into\nfoliage where it\ncamouflages itself\famong leaves that\nare the same color\nas its body.",
+      "language": {
+        "name": "en"
+      }
+    }
+  ],
+  "evolution_chain": {
+    "url": "https://pokeapi.co/api/v2/evolution-chain/4/"
+  }
+}

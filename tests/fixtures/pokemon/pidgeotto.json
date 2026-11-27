@@ -1,0 +1,89 @@
+{
+  "id": 17,
+  "name": "pidgeotto",
+  "height": 11,
+  "weight": 300,
+  "types": [
+    {
+      "slot": 1,
+      "type": {
+        "name": "normal"
+      }
+    },
+    {
+      "slot": 2,
+      "type": {
+        "name": "flying"
+      }
+    }
+  ],
+  "abilities": [
+    {
+      "slot": 1,
+      "is_hidden": false,
+      "ability": {
+        "name": "keen-eye"
+      }
+    },
+    {
+      "slot": 2,
+      "is_hidden": false,
+      "ability": {
+        "name": "tangled-feet"
+      }
+    },
+    {
+      "slot": 3,
+      "is_hidden": true,
+      "ability": {
+        "name": "big-pecks"
+      }
+    }
+  ],
+  "stats": [
+    {
+      "base_stat": 63,
+      "stat": {
+        "name": "hp"
+      }
+    },
+    {
+      "base_stat": 60,
+      "stat": {
+        "name": "attack"
+      }
+    },
+    {
+      "base_stat": 55,
+      "stat": {
+        "name": "defense"
+      }
+    },
+    {
+      "base_stat": 50,
+      "stat": {
+        "name": "special-attack"
+      }
+    },
+    {
+      "base_stat": 50,
+      "stat": {
+        "name": "special-defense"
+      }
+    },
+    {
+      "base_stat": 71,
+      "stat": {
+        "name": "speed"
+      }
+    }
+  ],
+  "sprites": {
+    "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/17.png",
+    "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/17.png"
+  },
+  "species": {
+    "name": "pidgeotto",
+    "url": "https://pokeapi.co/api/v2/pokemon-species/17/"
+  }
+}
