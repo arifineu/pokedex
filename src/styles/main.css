@@ -1,4 +1,8 @@
-@import "tailwindcss";
+/* Only scan the app's source for class names. By default Tailwind scans the
+   whole project, so class names mentioned in AGENTS.md, the README or test
+   files would generate dead (and un-gated) CSS. */
+@import "tailwindcss" source("../");
+@source not "../__tests__";
 /* Self-hosted display font (Latin subset only), font-display: swap. No Google Fonts CDN. */
 @import "@fontsource/fredoka/latin-500.css";
 @import "@fontsource/fredoka/latin-600.css";

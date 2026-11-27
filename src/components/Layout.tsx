@@ -23,7 +23,7 @@ export function Layout({ children }: { children: ReactNode }) {
       >
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 bg-canvas/85 backdrop-blur supports-[backdrop-filter]:bg-canvas/70">
+      <header className="sticky top-0 z-40 bg-canvas/95">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
           <Link to="/" className="group flex items-center gap-2 font-display text-xl font-semibold">
             <span

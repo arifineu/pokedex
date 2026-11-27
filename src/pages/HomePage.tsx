@@ -80,7 +80,8 @@ export function HomePage() {
 
   return (
     <>
-      <header className="mb-4 flex flex-wrap items-end justify-between gap-2">
+      {/* Fixed layout (no flex-wrap): a web-font swap must not re-wrap this and push the grid down (CLS). */}
+      <header className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
         <h1 className="text-3xl sm:text-4xl">All Pokémon</h1>
         <p className="font-display text-ink-muted tabular-nums">
           {formatNumber(pagination.total)} Pokémon · page {formatNumber(page)} of {formatNumber(pages)}

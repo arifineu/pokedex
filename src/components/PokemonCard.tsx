@@ -92,7 +92,7 @@ export function PokemonCard({ id, name, image, types, size = 'lg', children }: P
             height={px}
             loading="lazy"
             decoding="async"
-            className={clsx('relative size-full object-contain drop-shadow-sm', LIFT_IMAGE)}
+            className={clsx('relative size-full object-contain', LIFT_IMAGE)}
           />
         </span>
         <span className={clsx(CARD_BOX.number, 'font-display font-medium text-ink-muted tabular-nums')}>
