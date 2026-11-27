@@ -59,7 +59,7 @@ export function SpriteToggle({ name, sprites }: { name: string; sprites: SpriteS
                 aria-pressed={shown === s}
                 onClick={() => setSide(s)}
                 className={clsx(
-                  'rounded-full px-4 py-1.5 text-sm font-semibold capitalize',
+                  'rounded-full px-4 py-1.5 text-sm font-semibold capitalize cursor-pointer',
                   'motion-safe:transition-transform motion-safe:duration-150 motion-safe:active:scale-95',
                   shown === s ? 'bg-accent text-ink shadow-soft' : 'text-ink-muted hover:text-ink',
                 )}
