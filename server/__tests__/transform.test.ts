@@ -114,17 +114,48 @@ describe('evolution flatten', () => {
 });
 
 describe('sprites, abilities, ids', () => {
-  it('maps front/back sprites to absolute PNG URLs', () => {
-    expect(toSprites(pikachu)).toEqual({
-      front: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png',
-      back: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/25.png',
+  const SPRITES = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon';
+
+  it('(a) Showdown present: maps all four fields (pikachu fixture)', () => {
+    expect(toSprites(pikachu.sprites)).toEqual({
+      front: `${SPRITES}/25.png`,
+      back: `${SPRITES}/back/25.png`,
+      frontAnimated: `${SPRITES}/other/showdown/25.gif`,
+      backAnimated: `${SPRITES}/other/showdown/back/25.gif`,
     });
   });
 
-  it('keeps null sprites as null', () => {
-    const koraidon = readFixture<RawPokemon>('pokemon/koraidon-limited-build.json');
-    expect(toSprites(koraidon)).toEqual({ front: null, back: null });
-    expect(toSprites({ sprites: { front_default: 'f.png', back_default: null } })).toEqual({ front: 'f.png', back: null });
+  it.each([
+    ['other missing', { front_default: 'f.png', back_default: 'b.png' }],
+    ['other null', { front_default: 'f.png', back_default: 'b.png', other: null }],
+    ['other.showdown missing', { front_default: 'f.png', back_default: 'b.png', other: {} }],
+    ['other.showdown null', { front_default: 'f.png', back_default: 'b.png', other: { showdown: null } }],
+    ['showdown URLs null', { front_default: 'f.png', back_default: 'b.png', other: { showdown: { front_default: null, back_default: null } } }],
+  ])('(b) %s: animated fields null, PNGs still set', (_label, raw) => {
+    expect(toSprites(raw)).toEqual({ front: 'f.png', back: 'b.png', frontAnimated: null, backAnimated: null });
+  });
+
+  it('(b) Gen 9 without Showdown GIFs (iron-leaves fixture) keeps the PNGs', () => {
+    const ironLeaves = readFixture<RawPokemon>('pokemon/iron-leaves.json');
+    expect(toSprites(ironLeaves.sprites)).toEqual({
+      front: `${SPRITES}/1010.png`,
+      back: `${SPRITES}/back/1010.png`,
+      frontAnimated: null,
+      backAnimated: null,
+    });
+  });
+
+  it('(c) back_default null and no Showdown back: both back fields null', () => {
+    const raw = { front_default: 'f.png', back_default: null, other: { showdown: { front_default: 'f.gif', back_default: null } } };
+    expect(toSprites(raw)).toEqual({ front: 'f.png', back: null, frontAnimated: 'f.gif', backAnimated: null });
+  });
+
+  it('never throws on missing input; a form with no sprites is all null', () => {
+    const empty = { front: null, back: null, frontAnimated: null, backAnimated: null };
+    expect(toSprites(undefined)).toEqual(empty);
+    expect(toSprites(null)).toEqual(empty);
+    expect(toSprites({})).toEqual(empty);
+    expect(toSprites(readFixture<RawPokemon>('pokemon/koraidon-limited-build.json').sprites)).toEqual(empty);
   });
 
   it('keeps ability slot order and marks hidden ones', () => {
@@ -176,7 +207,12 @@ describe('toDetail', () => {
         { id: 26, name: 'raichu' },
       ],
       image: { url: '/api/images/pokemon/25?w=475', width: 475, height: 475 },
-      sprites: { front: expect.stringMatching(/\/25\.png$/), back: expect.stringMatching(/\/back\/25\.png$/) },
+      sprites: {
+        front: expect.stringMatching(/\/25\.png$/),
+        back: expect.stringMatching(/\/back\/25\.png$/),
+        frontAnimated: expect.stringMatching(/\/showdown\/25\.gif$/),
+        backAnimated: expect.stringMatching(/\/showdown\/back\/25\.gif$/),
+      },
     });
     expect(detail.stats).toHaveLength(6);
   });

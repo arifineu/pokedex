@@ -91,9 +91,21 @@ export interface PokemonDetail {
   stats: Stat[];
   evolution: EvolutionEntry[];
   image: { url: string; width: number; height: number };
-  /**
-   * Additive field (not in the task contract): 96×96 pixel sprites for the
-   * detail page's Front/Back toggle. Absolute GitHub PNG URLs, either may be null.
-   */
-  sprites: { front: string | null; back: string | null };
+  /** Additive field (not in the task contract): powers the detail page's Front/Back toggle. */
+  sprites: SpriteSet;
+}
+
+/**
+ * Pixel sprites, absolute GitHub URLs. Any field may be null: many Gen 9
+ * Pokémon have no Showdown GIFs, and some forms have no sprites at all.
+ */
+export interface SpriteSet {
+  /** Static 96×96 PNG (`sprites.front_default`). */
+  front: string | null;
+  /** Static 96×96 PNG (`sprites.back_default`). */
+  back: string | null;
+  /** Animated GIF (`sprites.other.showdown.front_default`), varying size. */
+  frontAnimated: string | null;
+  /** Animated GIF (`sprites.other.showdown.back_default`), varying size. */
+  backAnimated: string | null;
 }

@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import type { PokemonDetail } from '../api/types';
+import type { PokemonDetail, SpriteSet } from '../api/types';
 import { BackToHome } from '../components/BackToHome';
 import { SpriteToggle } from '../components/SpriteToggle';
 import { TeamButton } from '../components/TeamButton';
@@ -22,39 +22,85 @@ afterEach(cleanup);
 const inRouter = (ui: React.ReactNode) => <MemoryRouter initialEntries={['/pokemon/pikachu']}>{ui}</MemoryRouter>;
 const FRONT = 'https://x.test/25.png';
 const BACK = 'https://x.test/back/25.png';
+const FRONT_GIF = 'https://x.test/showdown/25.gif';
+const BACK_GIF = 'https://x.test/showdown/back/25.gif';
+const NONE: SpriteSet = { front: null, back: null, frontAnimated: null, backAnimated: null };
+const ALL: SpriteSet = { front: FRONT, back: BACK, frontAnimated: FRONT_GIF, backAnimated: BACK_GIF };
+
+/** The <source> inside the sprite <picture>, if any. */
+const gifSource = (container: HTMLElement) => container.querySelector('picture source');
 
 describe('SpriteToggle', () => {
-  it('defaults to Front, toggles to Back with aria-pressed, crisp pixel art at 2×', () => {
-    render(<SpriteToggle name="Pikachu" sprites={{ front: FRONT, back: BACK }} />);
+  it('front by default: GIF as a reduced-motion-gated <source>, static PNG as the <img>', () => {
+    const { container } = render(<SpriteToggle name="Pikachu" sprites={ALL} />);
+    const source = gifSource(container)!;
+    expect(source.getAttribute('srcset')).toBe(FRONT_GIF);
+    expect(source.getAttribute('type')).toBe('image/gif');
+    expect(source.getAttribute('media')).toBe('(prefers-reduced-motion: no-preference)');
+
     const img = screen.getByRole('img');
-    expect(img.getAttribute('src')).toBe(FRONT);
+    expect(img.getAttribute('src')).toBe(FRONT); // reduced motion → this PNG, GIF never fetched
     expect(img.getAttribute('alt')).toBe('Pikachu, front sprite');
     expect([img.getAttribute('width'), img.getAttribute('height')]).toEqual(['192', '192']);
-    expect(img.getAttribute('loading')).toBe('lazy');
+    expect([img.getAttribute('loading'), img.getAttribute('decoding')]).toEqual(['lazy', 'async']);
     expect(img.className).toContain('pixelated');
+    expect(img.className).toContain('object-contain'); // GIFs vary in size: fixed 192 box
+  });
 
+  it('clicking Back switches alt, src and source; aria-pressed follows; a new <picture> is mounted', () => {
+    const { container } = render(<SpriteToggle name="Pikachu" sprites={ALL} />);
+    const pictureBefore = container.querySelector('picture');
     const front = screen.getByRole('button', { name: 'front' });
     const back = screen.getByRole('button', { name: 'back' });
+    expect(screen.getByRole('group', { name: 'Sprite view' })).toBeTruthy();
     expect([front.getAttribute('aria-pressed'), back.getAttribute('aria-pressed')]).toEqual(['true', 'false']);
+
     fireEvent.click(back);
-    expect(screen.getByRole('img').getAttribute('src')).toBe(BACK);
-    expect(screen.getByRole('img').getAttribute('alt')).toBe('Pikachu, back sprite');
-    expect(back.getAttribute('aria-pressed')).toBe('true');
+    const img = screen.getByRole('img');
+    expect(img.getAttribute('alt')).toBe('Pikachu, back sprite');
+    expect(img.getAttribute('src')).toBe(BACK);
+    expect(gifSource(container)!.getAttribute('srcset')).toBe(BACK_GIF);
+    expect([front.getAttribute('aria-pressed'), back.getAttribute('aria-pressed')]).toEqual(['false', 'true']);
+    // key={side}: the browser re-selects the <source> on the new element.
+    expect(container.querySelector('picture')).not.toBe(pictureBefore);
   });
 
-  it('hides the toggle when there is no back sprite', () => {
-    render(<SpriteToggle name="Pikachu" sprites={{ front: FRONT, back: null }} />);
-    expect(screen.queryAllByRole('button')).toHaveLength(0);
+  it('renders <source> only when a GIF exists (Gen 9 without Showdown GIFs → PNG only)', () => {
+    const { container } = render(<SpriteToggle name="Iron Leaves" sprites={{ ...ALL, frontAnimated: null, backAnimated: null }} />);
+    expect(gifSource(container)).toBeNull();
     expect(screen.getByRole('img').getAttribute('src')).toBe(FRONT);
+    fireEvent.click(screen.getByRole('button', { name: 'back' }));
+    expect(gifSource(container)).toBeNull();
+    expect(screen.getByRole('img').getAttribute('src')).toBe(BACK);
   });
 
-  it('hides the whole block when there are no sprites', () => {
-    const { container } = render(<SpriteToggle name="Pikachu" sprites={{ front: null, back: null }} />);
-    expect(container.innerHTML).toBe('');
+  it('GIF but no PNG: the GIF is the <img> fallback too', () => {
+    render(<SpriteToggle name="Pikachu" sprites={{ ...NONE, frontAnimated: FRONT_GIF }} />);
+    expect(screen.getByRole('img').getAttribute('src')).toBe(FRONT_GIF);
+  });
+
+  it('hides the toggle when the back has no GIF and no PNG', () => {
+    render(<SpriteToggle name="Pikachu" sprites={{ ...ALL, back: null, backAnimated: null }} />);
+    expect(screen.queryAllByRole('button')).toHaveLength(0);
+    expect(screen.queryByRole('group')).toBeNull();
+    expect(screen.getByRole('img').getAttribute('alt')).toBe('Pikachu, front sprite');
+  });
+
+  it('shows the toggle when only a back GIF exists', () => {
+    render(<SpriteToggle name="Pikachu" sprites={{ ...ALL, back: null }} />);
+    fireEvent.click(screen.getByRole('button', { name: 'back' }));
+    expect(screen.getByRole('img').getAttribute('src')).toBe(BACK_GIF);
+  });
+
+  it('hides the whole block when the front has neither GIF nor PNG', () => {
+    expect(render(<SpriteToggle name="Pikachu" sprites={NONE} />).container.innerHTML).toBe('');
+    cleanup();
+    expect(render(<SpriteToggle name="Pikachu" sprites={{ ...NONE, back: BACK, backAnimated: BACK_GIF }} />).container.innerHTML).toBe('');
   });
 
   it('renders Front on the server (so hydration matches)', () => {
-    const html = renderToString(<SpriteToggle name="Pikachu" sprites={{ front: FRONT, back: BACK }} />);
+    const html = renderToString(<SpriteToggle name="Pikachu" sprites={ALL} />);
+    expect(html).toContain(`srcSet="${FRONT_GIF}"`);
     expect(html).toContain(`src="${FRONT}"`);
     expect(html).toMatch(/aria-pressed="true"[^>]*>front</);
   });
@@ -158,7 +204,7 @@ describe('DetailPage', () => {
   });
 
   it('hides the sprite block when the Pokémon has no sprites', async () => {
-    renderDetail({ ...pikachuDetail, sprites: { front: null, back: null } });
+    renderDetail({ ...pikachuDetail, sprites: NONE });
     await act(async () => {});
     expect(screen.queryByText(/sprite/i)).toBeNull();
   });

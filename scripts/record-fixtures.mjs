@@ -23,7 +23,17 @@ const trimPokemon = (p) => ({
   types: p.types.map((t) => ({ slot: t.slot, type: { name: t.type.name } })),
   abilities: p.abilities.map((a) => ({ slot: a.slot, is_hidden: a.is_hidden, ability: { name: a.ability.name } })),
   stats: p.stats.map((s) => ({ base_stat: s.base_stat, stat: { name: s.stat.name } })),
-  sprites: { front_default: p.sprites.front_default, back_default: p.sprites.back_default },
+  sprites: {
+    front_default: p.sprites.front_default,
+    back_default: p.sprites.back_default,
+    // Animated Showdown GIFs (missing for many Gen 9 Pokémon).
+    other: {
+      showdown: {
+        front_default: p.sprites.other?.showdown?.front_default ?? null,
+        back_default: p.sprites.other?.showdown?.back_default ?? null,
+      },
+    },
+  },
   species: { name: p.species.name, url: p.species.url },
 });
 
@@ -60,7 +70,8 @@ const pokemon = [
   'pichu',
   'raichu',
   'eevee',
-  'koraidon-limited-build',
+  'koraidon-limited-build', // no sprites at all
+  'iron-leaves', // Gen 9: PNG sprites, no Showdown GIFs
 ];
 const speciesIds = new Set();
 for (const name of pokemon) {

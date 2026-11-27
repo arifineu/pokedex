@@ -1,0 +1,116 @@
+{
+  "id": 1010,
+  "name": "iron-leaves",
+  "generation": {
+    "name": "generation-ix"
+  },
+  "genera": [
+    {
+      "genus": "パラドックスポケモン",
+      "language": {
+        "name": "ja-hrkt"
+      }
+    },
+    {
+      "genus": "패러독스포켓몬",
+      "language": {
+        "name": "ko"
+      }
+    },
+    {
+      "genus": "悖謬寶可夢",
+      "language": {
+        "name": "zh-hant"
+      }
+    },
+    {
+      "genus": "Paradoxe",
+      "language": {
+        "name": "fr"
+      }
+    },
+    {
+      "genus": "Paradox",
+      "language": {
+        "name": "de"
+      }
+    },
+    {
+      "genus": "Pokémon Paradoja",
+      "language": {
+        "name": "es"
+      }
+    },
+    {
+      "genus": "Pokémon Paradosso",
+      "language": {
+        "name": "it"
+      }
+    },
+    {
+      "genus": "Paradox Pokémon",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "genus": "パラドックスポケモン",
+      "language": {
+        "name": "ja"
+      }
+    },
+    {
+      "genus": "悖谬宝可梦",
+      "language": {
+        "name": "zh-hans"
+      }
+    },
+    {
+      "genus": "Pokémon Paradoja",
+      "language": {
+        "name": "es-419"
+      }
+    }
+  ],
+  "flavor_text_entries": [
+    {
+      "flavor_text": "Il présente de nombreuses similitudes avec le Viridium du futur évoqué dans une revue sur les phénomènes paranormaux.",
+      "language": {
+        "name": "fr"
+      }
+    },
+    {
+      "flavor_text": "Many of its physical characteristics match those of a Virizion from the future that was covered in a paranormal magazine.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "オカルト雑誌が　取り上げた未来の　ビリジオンの　姿と多くの　特徴が　一致する。",
+      "language": {
+        "name": "ja"
+      }
+    },
+    {
+      "flavor_text": "D’après de rares témoins, il aurait coupé en lamelles des arbres et des rochers immenses à l’aide de ses épées lumineuses.",
+      "language": {
+        "name": "fr"
+      }
+    },
+    {
+      "flavor_text": "According to the few eyewitness accounts that exist, it used its shining blades to julienne large trees and boulders.",
+      "language": {
+        "name": "en"
+      }
+    },
+    {
+      "flavor_text": "わずかな　目撃談によると光り輝く　剣で　大木や大岩を　なます切りにしたという。",
+      "language": {
+        "name": "ja"
+      }
+    }
+  ],
+  "evolution_chain": {
+    "url": "https://pokeapi.co/api/v2/evolution-chain/538/"
+  }
+}

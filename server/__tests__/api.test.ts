@@ -53,15 +53,26 @@ describe('GET /api/pokemon/:idOrName', () => {
     expect([...calls.keys()]).toEqual(['/pokemon/pikachu', '/pokemon-species/25', '/evolution-chain/10']);
   });
 
-  it('returns sprites { front, back } as absolute PNG URLs', async () => {
-    const res = await (await api()).get('/api/pokemon/25');
+  it('returns sprites with Showdown GIFs and static PNGs (absolute URLs)', async () => {
+    const res = await (await api()).get('/api/pokemon/pikachu');
+    const base = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon';
     expect(res.body.sprites).toEqual({
-      front: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png',
-      back: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/25.png',
+      front: `${base}/25.png`,
+      back: `${base}/back/25.png`,
+      frontAnimated: `${base}/other/showdown/25.gif`,
+      backAnimated: `${base}/other/showdown/back/25.gif`,
     });
+    expect(res.body.sprites.frontAnimated).toMatch(/\.gif$/);
   });
 
-  it('returns back: null when upstream has no back sprite', async () => {
+  it('a Gen 9 Pokémon without Showdown GIFs gets null animated fields, PNGs kept', async () => {
+    const res = await (await api()).get('/api/pokemon/iron-leaves');
+    expect(res.status).toBe(200);
+    expect(res.body.sprites).toMatchObject({ frontAnimated: null, backAnimated: null });
+    expect(res.body.sprites.front).toMatch(/\/1010\.png$/);
+  });
+
+  it('returns back fields null when upstream has no back sprite', async () => {
     const pikachu = readFixture<Record<string, unknown>>('pokemon/pikachu.json');
     server.use(
       http.get(`${POKEAPI}/pokemon/pikachu`, () =>
@@ -69,13 +80,13 @@ describe('GET /api/pokemon/:idOrName', () => {
       ),
     );
     const res = await (await api()).get('/api/pokemon/pikachu');
-    expect(res.body.sprites).toEqual({ front: 'https://x.test/25.png', back: null });
+    expect(res.body.sprites).toEqual({ front: 'https://x.test/25.png', back: null, frontAnimated: null, backAnimated: null });
   });
 
-  it('returns both sprites null for a form without sprites (recorded fixture)', async () => {
+  it('returns all sprites null for a form without sprites (recorded fixture)', async () => {
     const res = await (await api()).get('/api/pokemon/koraidon-limited-build');
     expect(res.status).toBe(200);
-    expect(res.body.sprites).toEqual({ front: null, back: null });
+    expect(res.body.sprites).toEqual({ front: null, back: null, frontAnimated: null, backAnimated: null });
     expect(res.body.evolution).toEqual([{ id: 1007, name: 'koraidon' }]); // species ≠ pokemon id
   });
 

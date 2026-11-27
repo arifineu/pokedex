@@ -1,6 +1,6 @@
 // PURE functions: PokéAPI shapes in, BFF DTOs out. No I/O, no caching.
 import { imagePath } from '../../shared/images.js';
-import type { Ability, EvolutionEntry, PokemonDetail, PokemonSummary, Stat } from '../../shared/types.js';
+import type { Ability, EvolutionEntry, PokemonDetail, PokemonSummary, SpriteSet, Stat } from '../../shared/types.js';
 
 // ---- Upstream (PokéAPI) shapes: only the fields we read ----
 
@@ -17,8 +17,17 @@ export interface RawPokemon {
   types: { slot: number; type: { name: string } }[];
   abilities: { slot: number; is_hidden: boolean; ability: { name: string } }[];
   stats: { base_stat: number; stat: { name: string } }[];
-  sprites: { front_default: string | null; back_default: string | null };
+  sprites: RawSprites;
   species: NamedResource;
+}
+
+/** Upstream `sprites`. `other` / `other.showdown` / any URL can be missing or null. */
+export interface RawSprites {
+  front_default?: string | null;
+  back_default?: string | null;
+  other?: {
+    showdown?: { front_default?: string | null; back_default?: string | null } | null;
+  } | null;
 }
 
 export interface RawSpecies {
@@ -117,12 +126,21 @@ export function toStats(p: Pick<RawPokemon, 'stats'>): Stat[] {
   return p.stats.map((s) => ({ name: s.stat.name, value: s.base_stat }));
 }
 
-export function toSprites(p: Pick<RawPokemon, 'sprites'>): PokemonDetail['sprites'] {
-  return { front: p.sprites.front_default ?? null, back: p.sprites.back_default ?? null };
+/** Upstream sprites → SpriteSet. Never throws: anything missing becomes null. */
+export function toSprites(raw: RawSprites | null | undefined): SpriteSet {
+  const showdown = raw?.other?.showdown;
+  return {
+    front: raw?.front_default ?? null,
+    back: raw?.back_default ?? null,
+    frontAnimated: showdown?.front_default ?? null,
+    backAnimated: showdown?.back_default ?? null,
+  };
 }
 
 /** Keep only what we use, so cached entries stay small (raw responses are ~300 KB with `moves`). */
 export function slimPokemon(p: RawPokemon): RawPokemon {
+  // Keep only the four sprite URLs we use (upstream `sprites` has dozens of versions).
+  const sprites = toSprites(p.sprites);
   return {
     id: p.id,
     name: p.name,
@@ -131,7 +149,11 @@ export function slimPokemon(p: RawPokemon): RawPokemon {
     types: p.types.map((t) => ({ slot: t.slot, type: { name: t.type.name } })),
     abilities: p.abilities.map((a) => ({ slot: a.slot, is_hidden: a.is_hidden, ability: { name: a.ability.name } })),
     stats: p.stats.map((s) => ({ base_stat: s.base_stat, stat: { name: s.stat.name } })),
-    sprites: { front_default: p.sprites?.front_default ?? null, back_default: p.sprites?.back_default ?? null },
+    sprites: {
+      front_default: sprites.front,
+      back_default: sprites.back,
+      other: { showdown: { front_default: sprites.frontAnimated, back_default: sprites.backAnimated } },
+    },
     species: { name: p.species.name, url: p.species.url },
   };
 }
@@ -182,6 +204,6 @@ export function toDetail(p: RawPokemon, species: RawSpecies, chain: RawEvolution
     stats: toStats(p),
     evolution: flattenEvolution(chain.chain),
     image: { url: imagePath(p.id, 475), width: 475, height: 475 },
-    sprites: toSprites(p),
+    sprites: toSprites(p.sprites),
   };
 }

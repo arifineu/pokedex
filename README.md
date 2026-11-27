@@ -89,8 +89,7 @@ Detail transforms:
 - height dm → m and weight hg → kg, without float noise
 - English flavour text with `\n`/`\f`/soft hyphens cleaned
 - the evolution chain flattened breadth-first, including branches (Eevee → 9 entries)
-
-The detail response also has one **additive** field, `sprites: { front, back }`: the 96 px pixel sprites (absolute GitHub PNGs, either may be `null`) used by the Front/Back toggle. All contract fields are unchanged.
+- an additive `sprites` field for the Front/Back toggle: animated Pokémon Showdown GIFs (`frontAnimated`, `backAnimated`) with a static 96 px PNG fallback (`front`, `back`). All four are absolute GitHub URLs and may be `null` (many Gen 9 Pokémon have no Showdown GIFs). All contract fields are unchanged.
 
 Integer parameters must be plain decimal digits: `1e1`, `0x10`, `1.5` and empty values are rejected with 400, not silently coerced.
 
@@ -149,12 +148,12 @@ The UI uses **Tailwind CSS v4** (`@tailwindcss/vite`), configured in CSS (no `ta
 - List, search and team images are lazy-loaded with explicit `width`/`height` (no layout shift). The detail hero uses `fetchpriority="high"` and is not lazy-loaded, because it's the LCP element.
 - All card and hero images are served as WebP via the BFF. There are two exceptions:
   - `og:image` points to the **absolute PNG** on GitHub, because several chat apps' link-preview crawlers don't support WebP.
-  - The detail page's Front/Back toggle shows the original 96 px pixel sprites (GitHub PNG) at 2× with `image-rendering: pixelated`.
+  - The detail page's Front/Back toggle shows the animated Showdown GIF (falling back to the 96 px PNG) from GitHub, in a fixed 192×192 box with `image-rendering: pixelated`. The GIF is a `<picture>` `<source>` gated by `(prefers-reduced-motion: no-preference)`, so reduced-motion users get the static PNG and never download the GIF.
 
 ## Testing
 
 ```bash
-npm test     # 252 tests, ~3 s, fully offline
+npm test     # 264 tests, ~3 s, fully offline
 ```
 
 Upstream is mocked with **msw** using recorded, trimmed fixtures in `tests/fixtures/` (refresh with `npm run fixtures:record`, the only script that touches the network). A global setup (`tests/setup.ts`) cuts off any request to a non-loopback host and fails the test that made it. In msw v3, `onUnhandledFrame: 'error'` only logs and the request still goes out, so the setup also errors the request itself. `network-guard.test.ts` checks the guard.
@@ -177,7 +176,7 @@ Upstream is mocked with **msw** using recorded, trimmed fixtures in `tests/fixtu
   - unknown Pokémon return 404, and upstream failures return 502
   - the compiled CSS has no animation outside `prefers-reduced-motion: no-preference`
 - **Hydration (jsdom):** renders `/`, `/pokemon/pikachu` and a 404 with `entry-server`, then hydrates like `entry-client` does. The test fails on any React mismatch warning or any client API call. It also checks that a team in `localStorage` and a saved list page apply right after hydration without a mismatch.
-- **Components:** HomePage, DetailPage (the Front/Back toggle, hidden without a back sprite; back-link upgrade; team button), SearchPage (skeleton while loading, debounce, `?q=` replace, abort), TeamPage, `useTeam`, the cards and skeletons.
+- **Components:** HomePage, DetailPage (the Front/Back toggle: GIF `<source>` only when one exists, hidden without any back sprite, Back switches alt/src; back-link upgrade; team button), SearchPage (skeleton while loading, debounce, `?q=` replace, abort), TeamPage, `useTeam`, the cards and skeletons.
 - **Accessibility:** axe-core on every page, in jsdom. Colour contrast is excluded there because jsdom can't compute styles; it's checked from the tokens instead.
 - **Design rules** are scanned in the source: no class names built from strings, motion only behind `motion-safe:`, transitions on `transform`/`opacity` only, no spinners, and `@apply` only in `main.css`.
 
@@ -228,6 +227,7 @@ scripts/           fixture recorder
 - **Tailwind instead of plain CSS / CSS modules.** It's faster to build with and keeps spacing, colours and states consistent through one theme. The cost is long class lists in markup, which I handle with components and a few `@apply` primitives. It also adds a build-time dependency.
 - **Scroll fade-in via CSS scroll-driven animations instead of JS.** No JS cost, no hydration risk, and it never hides content on its own. Browsers without support (currently Firefox by default) just show the cards without the animation. A card that is only partly in view stays partly faded until scrolled in. That's the effect working as designed, but it's why Lighthouse reports a colour-contrast failure on the home page (Accessibility 96): it measures badge text mid-fade. At rest, every pairing passes 4.5:1.
 - **Home grid images are `loading="lazy"`, as the spec requires, including the first row.** Lighthouse flags the LCP image (a first-row card) as lazy-loaded. Making the first 4 cards eager would likely improve home LCP; I kept the spec's rule.
+- **Animated sprites are GIFs** because Pokémon Showdown only publishes GIFs. They're small, lazy-loaded and never the LCP image (the hero artwork is), and reduced-motion users never download them.
 - **Page 1 links to `/`, not `/?page=1`.** One canonical URL, and one CDN cache key, for the landing page. Every other page is `/?page=N`.
 - **A page number past the end** (`/?page=999`) renders an empty state ("This page doesn't exist", with a link to the last page) with HTTP 200, not 404.
 

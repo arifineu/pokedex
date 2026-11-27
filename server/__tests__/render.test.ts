@@ -65,6 +65,10 @@ describe('SSR: /pokemon/:name', () => {
   it('SSR detail: back link to "/", Front sprite by default, team button, stats and evolution', async () => {
     const res = await get('/pokemon/pikachu');
     expect(res.text).toMatch(/<a[^>]*href="\/"[^>]*>.*?Back to Pokédex/);
+    // Animated GIF only behind a no-preference media query; the <img> is the static PNG.
+    expect(res.text).toMatch(
+      /<source srcSet="https:\/\/raw\.githubusercontent\.com\/PokeAPI\/sprites\/master\/sprites\/pokemon\/other\/showdown\/25\.gif" type="image\/gif" media="\(prefers-reduced-motion: no-preference\)"\/>/,
+    );
     expect(res.text).toContain('src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png"');
     expect(res.text).toContain('alt="Pikachu, front sprite"');
     expect(res.text).toMatch(/aria-pressed="true"[^>]*>front</);

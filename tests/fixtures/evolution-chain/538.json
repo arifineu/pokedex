@@ -1,0 +1,10 @@
+{
+  "id": 538,
+  "chain": {
+    "species": {
+      "name": "iron-leaves",
+      "url": "https://pokeapi.co/api/v2/pokemon-species/1010/"
+    },
+    "evolves_to": []
+  }
+}
