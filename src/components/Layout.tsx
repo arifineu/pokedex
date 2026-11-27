@@ -45,7 +45,7 @@ export function Layout({ children }: { children: ReactNode }) {
                     end={end}
                     className={({ isActive }) =>
                       clsx(
-                        'block rounded-full px-4 py-1.5 text-sm font-semibold motion-safe:transition-colors',
+                        'block rounded-full px-4 py-1.5 text-sm font-semibold',
                         isActive ? 'bg-accent text-ink' : 'text-ink-muted hover:bg-canvas hover:text-ink',
                       )
                     }

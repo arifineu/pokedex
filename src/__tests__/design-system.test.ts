@@ -83,6 +83,15 @@ describe('Tailwind usage rules', () => {
     }
   });
 
+  it('transitions only transform/opacity (no transition-all/colors/shadow, no bare `transition`)', () => {
+    const tokens = [
+      ...classTokens.map(({ token }) => token),
+      ...(css.match(/@apply[^;]+;/g) ?? []).flatMap((rule) => rule.split(/\s+/)),
+    ];
+    const bad = tokens.filter((t) => /(^|:)transition(-(all|colors|shadow|\[[^\]]*\]))?$/.test(t));
+    expect(bad).toEqual([]);
+  });
+
   it('has no spinners anywhere', () => {
     expect(files.filter((f) => /animate-spin|spinner/i.test(f.text)).map((f) => f.path)).toEqual([]);
   });

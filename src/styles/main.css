@@ -84,7 +84,8 @@
   }
   .btn-pill {
     @apply inline-flex items-center gap-2 rounded-full bg-surface px-4 py-2 font-medium text-ink shadow-soft
-      motion-safe:transition motion-safe:duration-200 hover:shadow-lifted disabled:cursor-not-allowed disabled:opacity-60;
+      hover:shadow-lifted motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:-translate-y-0.5
+      disabled:cursor-not-allowed disabled:opacity-60;
   }
 }
 

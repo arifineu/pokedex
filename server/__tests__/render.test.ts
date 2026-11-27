@@ -122,6 +122,34 @@ describe('SSR: /', () => {
       result: { data: { pagination: { offset: 20 } } },
     });
     expect(res.text).toContain('Pikachu');
+    // Numbered pagination is in the SSR HTML: page 2 is current, page 3 is a real link.
+    expect(res.text).toMatch(/<span aria-current="page"[^>]*><span class="sr-only">Page <\/span>2<\/span>/);
+    expect(res.text).toContain('href="/?page=3"');
+    expect(res.text).toContain('href="/"'); // page 1 = canonical "/"
+    // Jump form works without JS: plain GET to "/" with a bounded number field.
+    const form = /<form[^>]*>/.exec(res.text)?.[0] ?? '';
+    expect(form).toContain('method="get"');
+    expect(form).toContain('action="/"');
+    const input = /<input[^>]*name="page"[^>]*>/.exec(res.text)?.[0] ?? '';
+    for (const attr of ['type="number"', 'min="1"', 'max="3"', 'value="2"']) expect(input).toContain(attr);
+  });
+
+  it('a page past the end renders an empty state linking to the last page (not a crash)', async () => {
+    server.use(http.get(`${POKEAPI}/pokemon`, () => HttpResponse.json({ count: 45, results: [] })));
+    const res = await get('/?page=99');
+    expect(res.status).toBe(200);
+    expect(res.text).toContain('This page doesn’t exist');
+    expect(res.text).toContain('href="/?page=3"');
+  });
+
+  it('home images use srcset/sizes (bigger images) and the poking-out card', async () => {
+    const res = await get('/');
+    const img = /<img[^>]*alt="Bulbasaur"[^>]*>/.exec(res.text)?.[0] ?? '';
+    expect(img).toContain('srcSet="/api/images/pokemon/1?w=200 200w, /api/images/pokemon/1?w=475 475w"');
+    expect(img).toContain('sizes="(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 45vw"');
+    expect(img).toContain('width="200"');
+    expect(img).toContain('loading="lazy"');
+    expect(res.text).toContain('motion-safe:fade-in-up');
   });
 
   it.each(['banana', '0', '-3', '1.5'])('falls back to page 1 for ?page=%s', async (page) => {
