@@ -92,8 +92,14 @@ describe('Tailwind usage rules', () => {
     expect(bad).toEqual([]);
   });
 
-  it('has no spinners anywhere', () => {
+  it('has no spinners as loading states (data loading uses skeletons)', () => {
     expect(files.filter((f) => /animate-spin|spinner/i.test(f.text)).map((f) => f.path)).toEqual([]);
+  });
+
+  it('the spinning Poké Ball is only the artwork-loading cue (used by Artwork.tsx alone, motion-safe)', () => {
+    const users = tsx.filter((f) => f.text.includes('animate-pokeball-load')).map((f) => f.path);
+    expect(users).toEqual(['components/Artwork.tsx']);
+    expect(tsx.find((f) => f.path === 'components/Artwork.tsx')!.text).toContain("'motion-safe:animate-pokeball-load'");
   });
 
   it('keeps @apply inside main.css (small primitives only)', () => {

@@ -1,6 +1,7 @@
 import { clsx } from 'clsx';
 import { officialArtworkUrl } from '../../shared/images';
 import type { PokemonDetail } from '../api/types';
+import { Artwork } from '../components/Artwork';
 import { BackToHome } from '../components/BackToHome';
 import { EvolutionChain } from '../components/EvolutionChain';
 import { PokemonPager } from '../components/PokemonPager';
@@ -63,8 +64,8 @@ export function DetailPage() {
               typeStyle(p.types[0]).card,
             )}
           >
-            <span aria-hidden="true" className="pokeball absolute inset-[12%]" />
-            <img
+            {/* key: a new Pokémon = a new image, with its own loading state. */}
+            <Artwork
               key={p.id}
               src={p.image.url}
               alt={`Official artwork of ${name}`}
@@ -72,7 +73,8 @@ export function DetailPage() {
               height={p.image.height}
               fetchPriority="high"
               decoding="async"
-              className="relative mx-auto aspect-square w-full max-w-[475px] object-contain drop-shadow-md"
+              className="mx-auto aspect-square w-full max-w-[475px] object-contain drop-shadow-md"
+              watermarkClassName="inset-[12%]"
             />
           </div>
           <SpriteToggle name={name} sprites={p.sprites} />

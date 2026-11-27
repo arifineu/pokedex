@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { displayName, formatDexNumber } from '../lib/format';
 import { typeStyle } from '../lib/types';
+import { Artwork } from './Artwork';
 import type { CardSize } from './CardGrid';
 import { TypeBadges } from './TypeBadges';
 
@@ -83,8 +84,7 @@ export function PokemonCard({ id, name, image, types, size = 'lg', children }: P
           className="pointer-events-none absolute inset-0 rounded-(--radius-card) opacity-0 shadow-lifted motion-safe:transition-opacity motion-safe:duration-[225ms] group-hover:opacity-100 group-focus-visible:opacity-100"
         />
         <span className={CARD_BOX.image[size]}>
-          <span aria-hidden="true" className={clsx('pokeball absolute inset-[8%]', SPIN_WATERMARK)} />
-          <img
+          <Artwork
             src={image}
             {...(size === 'lg' ? { srcSet: SRCSET(id), sizes: SIZES } : {})}
             alt={label}
@@ -92,7 +92,8 @@ export function PokemonCard({ id, name, image, types, size = 'lg', children }: P
             height={px}
             loading="lazy"
             decoding="async"
-            className={clsx('relative size-full object-contain', LIFT_IMAGE)}
+            className={clsx('size-full object-contain', LIFT_IMAGE)}
+            watermarkClassName={clsx('inset-[8%]', SPIN_WATERMARK)}
           />
         </span>
         <span className={clsx(CARD_BOX.number, 'font-display font-medium text-ink-muted tabular-nums')}>

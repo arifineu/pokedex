@@ -52,6 +52,8 @@
   --radius-card: 1.5rem; /* 24px */
 
   --animate-shimmer: shimmer 1.4s ease-in-out infinite;
+  /* Artwork still downloading: the watermark Poké Ball spins (see Artwork.tsx). */
+  --animate-pokeball-load: pokeball-load 1.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
 }
 
 /* ------------------------------------------------------------------ */
@@ -136,11 +138,21 @@
   }
 }
 
+@keyframes pokeball-load {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* Faint Poké Ball drawn in pure SVG, used as a watermark behind card images. */
 @utility pokeball {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%232b2d42' stroke-width='5'%3E%3Ccircle cx='50' cy='50' r='45'/%3E%3Cpath d='M5 50h28M67 50h28'/%3E%3Ccircle cx='50' cy='50' r='15'/%3E%3C/svg%3E")
     center / contain no-repeat;
   opacity: 0.07;
+  /* Artwork still loading: a clearer cue (also the only cue under reduced motion). */
+  &[data-loading="true"] {
+    opacity: 0.18;
+  }
 }
 
 /* Pixel-art sprites stay crisp when scaled up. */

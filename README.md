@@ -149,6 +149,7 @@ The UI uses **Tailwind CSS v4** (`@tailwindcss/vite`), configured in CSS (no `ta
 
 - The home grid uses `srcset` (200w / 475w) with `sizes` matching the 2/3/4-column grid, so cards get bigger images on wide or dense screens. The JSON `image` field and `width`/`height` are unchanged.
 - List, search and team images are lazy-loaded with explicit `width`/`height` (no layout shift). The detail hero uses `fetchpriority="high"` and is not lazy-loaded, because it's the LCP element.
+- **Artwork loading cue:** while a card or hero image is still downloading, the faint Poké Ball behind it spins (`motion-safe:` only) and shows a little stronger, then settles once the image loads or fails. This is only for images; data loading uses skeletons. The server and the first client render never spin, and after mount the component checks `img.complete`, because an image can finish before hydration and its `load` event is then missed. So hydration can't mismatch, and an already-loaded image never spins. Under reduced motion there's no spin, only the stronger Poké Ball.
 - All card and hero images are served as WebP via the BFF. There are two exceptions:
   - `og:image` points to the **absolute PNG** on GitHub, because several chat apps' link-preview crawlers don't support WebP.
   - The detail page's Front/Back toggle shows the animated Showdown GIF (falling back to the 96 px PNG) from GitHub, in a fixed 192×192 box with `image-rendering: pixelated`. The GIF is a `<picture>` `<source>` gated by `(prefers-reduced-motion: no-preference)`, so reduced-motion users get the static PNG and never download the GIF.
@@ -156,7 +157,7 @@ The UI uses **Tailwind CSS v4** (`@tailwindcss/vite`), configured in CSS (no `ta
 ## Testing
 
 ```bash
-npm test     # 286 tests, ~3 s, fully offline
+npm test     # 294 tests, ~3 s, fully offline
 ```
 
 Upstream is mocked with **msw** using recorded, trimmed fixtures in `tests/fixtures/` (refresh with `npm run fixtures:record`, the only script that touches the network). A global setup (`tests/setup.ts`) cuts off any request to a non-loopback host and fails the test that made it. In msw v3, `onUnhandledFrame: 'error'` only logs and the request still goes out, so the setup also errors the request itself. `network-guard.test.ts` checks the guard.
