@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { IMAGE_WIDTHS, type ImageWidth } from '../../shared/images.js';
 import { invalidParameter } from './errors.js';
 
 const NAME_RE = /^[a-z0-9-]+$/i;
@@ -50,6 +51,20 @@ export const idOrNameParam = z
     message: 'must be a positive integer or a name matching [a-z0-9-]',
   })
   .transform((v) => v.toLowerCase());
+
+/** GET /api/images/pokemon/:id */
+export const imageParams = z.object({
+  id: z.string().regex(POSITIVE_INT_RE, 'must be a positive integer').transform(Number),
+});
+
+/** `w` ∈ {96, 200, 475}; defaults to 200. */
+export const imageQuery = z.object({
+  w: intParam(1)
+    .refine((w): w is ImageWidth => (IMAGE_WIDTHS as readonly number[]).includes(w), {
+      message: `must be one of ${IMAGE_WIDTHS.join(', ')}`,
+    })
+    .default(200),
+});
 
 /** Parse or throw a 400 INVALID_PARAMETER ApiError. */
 export function parse<S extends z.ZodType>(schema: S, input: unknown): z.output<S> {

@@ -27,6 +27,9 @@ export const countCall = (url: string) => {
   calls.set(path, (calls.get(path) ?? 0) + 1);
 };
 
+/** 64×48 PNG served as official artwork for every known id. */
+export const artworkPng = readFileSync(join(FIXTURES, 'artwork.png'));
+
 const notFound = () => new HttpResponse('Not Found', { status: 404 });
 
 function fixture(path: string) {
@@ -59,6 +62,13 @@ export const handlers: RequestHandler[] = [
   http.get(`${POKEAPI}/pokemon-species/:id`, ({ request, params }) => {
     countCall(request.url);
     return fixture(`species/${String(params.id)}.json`);
+  }),
+
+  http.get(`${ARTWORK}/:file`, ({ request, params }) => {
+    countCall(request.url);
+    const id = String(params.file).replace(/\.png$/, '');
+    if (!pokemonByKey.has(id)) return notFound();
+    return new HttpResponse(artworkPng, { headers: { 'Content-Type': 'image/png' } });
   }),
 
   http.get(`${POKEAPI}/evolution-chain/:id`, ({ request, params }) => {

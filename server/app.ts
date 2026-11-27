@@ -3,6 +3,7 @@ import express, { type ErrorRequestHandler, type Express } from 'express';
 import { apiErrorHandler, apiNotFound } from './api/errors.js';
 import { createApiRouter } from './api/router.js';
 import { mountPages } from './render.js';
+import { createImageService } from './services/images.js';
 import { createPokemonService } from './services/pokemon.js';
 import { createUpstream } from './services/upstream.js';
 
@@ -37,6 +38,7 @@ export async function createApp(options: AppOptions = {}): Promise<App> {
   // Fresh services (and caches) per app instance, so tests are isolated.
   const upstream = createUpstream({ baseUrl: pokeApiBase, timeoutMs: upstreamTimeoutMs });
   const pokemon = createPokemonService(upstream);
+  const images = createImageService(upstream);
 
   const app = express();
   app.disable('x-powered-by');
@@ -52,7 +54,7 @@ export async function createApp(options: AppOptions = {}): Promise<App> {
   );
 
   // BFF. Anything unmatched under /api gets the shared JSON error (never the HTML page).
-  app.use('/api', createApiRouter({ pokemon }), apiNotFound, apiErrorHandler);
+  app.use('/api', createApiRouter({ pokemon, images }), apiNotFound, apiErrorHandler);
 
   let close = async () => {};
   if (ssr) close = await mountPages(app, { dev, root, ...(hmr !== undefined ? { hmr } : {}) });
