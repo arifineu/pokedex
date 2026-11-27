@@ -62,8 +62,14 @@ export function DetailSkeleton() {
       <div aria-hidden="true">
         <span className="skeleton mb-6 block h-10 w-48 rounded-full" />
         <div className="grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-          <div className={clsx(CARD_BOX.frame, 'p-6')}>
-            <span className="skeleton mx-auto block aspect-square w-full max-w-[475px] rounded-full" />
+          <div className="flex flex-col gap-4">
+            <div className={clsx(CARD_BOX.frame, 'p-6')}>
+              <span className="skeleton mx-auto block aspect-square w-full max-w-[475px] rounded-full" />
+            </div>
+            <div className={clsx(CARD_BOX.frame, 'items-center gap-3 p-4')}>
+              <span className="skeleton block size-48" />
+              <span className="skeleton block h-9 w-36 rounded-full" />
+            </div>
           </div>
           <div className="flex flex-col gap-3">
             <span className="skeleton block h-5 w-16" />

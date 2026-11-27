@@ -15,3 +15,20 @@ export function displayName(name: string): string {
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join(' ');
 }
+
+const STAT_LABELS: Record<string, string> = {
+  hp: 'HP',
+  attack: 'Attack',
+  defense: 'Defense',
+  'special-attack': 'Sp. Atk',
+  'special-defense': 'Sp. Def',
+  speed: 'Speed',
+};
+
+export const statLabel = (name: string) => STAT_LABELS[name] ?? displayName(name);
+
+/** "generation-iv" → "Generation IV" */
+export function generationLabel(name: string): string {
+  const match = /^generation-([ivx]+)$/.exec(name);
+  return match?.[1] ? `Generation ${match[1].toUpperCase()}` : displayName(name);
+}

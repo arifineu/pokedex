@@ -7,6 +7,8 @@ import { serialize } from '../../server/html';
 import { App } from '../App';
 import { consumeInitialData } from '../data/initial-data';
 import { render } from '../entry-server';
+import { TEAM_KEY } from '../hooks/useTeam';
+import { LAST_LIST_PAGE_KEY } from '../pages/HomePage';
 import { fakeApi, homeList, pikachuDetail } from './fixtures';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -16,6 +18,8 @@ let consoleError: ReturnType<typeof vi.spyOn>;
 
 beforeEach(() => {
   consoleError = vi.spyOn(console, 'error');
+  localStorage.clear();
+  sessionStorage.clear();
 });
 afterEach(() => {
   act(() => root?.unmount());
@@ -56,6 +60,21 @@ describe('hydration of SSR pages', () => {
     expect(clientApi.detail).not.toHaveBeenCalled();
     expect(window.__INITIAL_DATA__).toBeUndefined(); // read once, then deleted
     expect(container.querySelector('h1')?.textContent).toBe('Pikachu');
+  });
+
+  it('team (localStorage) and the back link (sessionStorage) apply after hydration, without mismatch', async () => {
+    localStorage.setItem(TEAM_KEY, JSON.stringify([25]));
+    sessionStorage.setItem(LAST_LIST_PAGE_KEY, '/?page=4');
+    const { result, recoverable, container } = await ssrThenHydrate('/pokemon/pikachu');
+    // The server can't know either…
+    expect(result.html).toContain('Add Pikachu to team');
+    expect(result.html).toMatch(/href="\/"[^>]*>.*Back to Pokédex/);
+    // …and the client updates right after hydrating, with no mismatch.
+    expect(recoverable).toEqual([]);
+    expect(consoleError).not.toHaveBeenCalled();
+    expect(container.textContent).toContain('Remove Pikachu from team');
+    const back = [...container.querySelectorAll('a')].find((a) => a.textContent?.includes('Back to Pokédex'));
+    expect(back?.getAttribute('href')).toBe('/?page=4');
   });
 
   it('/ hydrates without mismatch and without refetching', async () => {

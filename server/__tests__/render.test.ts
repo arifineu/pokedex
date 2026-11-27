@@ -62,6 +62,17 @@ describe('SSR: /pokemon/:name', () => {
     });
   });
 
+  it('SSR detail: back link to "/", Front sprite by default, team button, stats and evolution', async () => {
+    const res = await get('/pokemon/pikachu');
+    expect(res.text).toMatch(/<a[^>]*href="\/"[^>]*>.*?Back to Pokédex/);
+    expect(res.text).toContain('src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png"');
+    expect(res.text).toContain('alt="Pikachu, front sprite"');
+    expect(res.text).toMatch(/aria-pressed="true"[^>]*>front</);
+    expect(res.text).toContain('Add Pikachu to team');
+    expect(res.text).toContain('Base stats');
+    expect(res.text).toContain('href="/pokemon/raichu"');
+  });
+
   it('og:url uses the canonical lowercase name', async () => {
     const res = await get('/pokemon/Pikachu');
     expect(res.status).toBe(200);
