@@ -112,5 +112,28 @@
   ],
   "evolution_chain": {
     "url": "https://pokeapi.co/api/v2/evolution-chain/7/"
-  }
+  },
+  "varieties": [
+    {
+      "is_default": true,
+      "pokemon": {
+        "name": "raticate",
+        "url": "https://pokeapi.co/api/v2/pokemon/20/"
+      }
+    },
+    {
+      "is_default": false,
+      "pokemon": {
+        "name": "raticate-alola",
+        "url": "https://pokeapi.co/api/v2/pokemon/10092/"
+      }
+    },
+    {
+      "is_default": false,
+      "pokemon": {
+        "name": "raticate-totem-alola",
+        "url": "https://pokeapi.co/api/v2/pokemon/10093/"
+      }
+    }
+  ]
 }

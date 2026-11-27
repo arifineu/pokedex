@@ -78,6 +78,15 @@ export interface EvolutionEntry {
 /** A Pokémon reference (id + canonical name). */
 export type PokemonRef = EvolutionEntry;
 
+/** Another form ("variety") of the same species, e.g. Mega Venusaur. */
+export interface PokemonVariety {
+  id: number;
+  /** Canonical name, for the link: "venusaur-mega". */
+  name: string;
+  /** Readable label: "Mega Venusaur". */
+  label: string;
+}
+
 /** GET /api/pokemon/:idOrName */
 export interface PokemonDetail {
   id: number;
@@ -102,6 +111,13 @@ export interface PokemonDetail {
    * alternate forms (#10001+). null at either end of a group.
    */
   neighbors: { prev: PokemonRef | null; next: PokemonRef | null };
+  /**
+   * Additive field (not in the task contract): *all* forms of the species
+   * (default, megas, Gigantamax, regional forms, …) for the detail page's
+   * "Style" section, in upstream order, this Pokémon included. A species with a
+   * single form has just one entry (itself).
+   */
+  varieties: PokemonVariety[];
 }
 
 /**

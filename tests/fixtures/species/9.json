@@ -112,5 +112,28 @@
   ],
   "evolution_chain": {
     "url": "https://pokeapi.co/api/v2/evolution-chain/3/"
-  }
+  },
+  "varieties": [
+    {
+      "is_default": true,
+      "pokemon": {
+        "name": "blastoise",
+        "url": "https://pokeapi.co/api/v2/pokemon/9/"
+      }
+    },
+    {
+      "is_default": false,
+      "pokemon": {
+        "name": "blastoise-mega",
+        "url": "https://pokeapi.co/api/v2/pokemon/10036/"
+      }
+    },
+    {
+      "is_default": false,
+      "pokemon": {
+        "name": "blastoise-gmax",
+        "url": "https://pokeapi.co/api/v2/pokemon/10197/"
+      }
+    }
+  ]
 }

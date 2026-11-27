@@ -6,6 +6,7 @@ import type {
   PokemonDetail,
   PokemonRef,
   PokemonSummary,
+  PokemonVariety,
   SpriteSet,
   Stat,
 } from '../../shared/types.js';
@@ -45,6 +46,8 @@ export interface RawSpecies {
   genera: { genus: string; language: { name: string } }[];
   flavor_text_entries: { flavor_text: string; language: { name: string } }[];
   evolution_chain: { url: string };
+  /** Every form of the species, the default one included. */
+  varieties: { is_default: boolean; pokemon: NamedResource }[];
 }
 
 export interface RawChainLink {
@@ -175,7 +178,47 @@ export function slimSpecies(s: RawSpecies): RawSpecies {
     genera: s.genera.filter((g) => g.language.name === 'en'),
     flavor_text_entries: en ? [en] : [],
     evolution_chain: { url: s.evolution_chain.url },
+    varieties: (s.varieties ?? []).map((v) => ({
+      is_default: v.is_default,
+      pokemon: { name: v.pokemon.name, url: v.pokemon.url },
+    })),
   };
+}
+
+const titleCase = (words: string[]) => words.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+
+/** Regional form suffix → adjective. */
+const REGIONAL: Record<string, string> = { alola: 'Alolan', galar: 'Galarian', hisui: 'Hisuian', paldea: 'Paldean' };
+
+/**
+ * Readable label for a form, built from its name (no extra upstream call):
+ *   venusaur-mega → Mega Venusaur · charizard-mega-x → Mega Charizard X
+ *   venusaur-gmax → Gigantamax Venusaur · raichu-alola → Alolan Raichu
+ *   tauros-paldea-combat-breed → Paldean Tauros (Combat Breed)
+ *   pikachu-rock-star → Pikachu (Rock Star) · venusaur → Venusaur
+ */
+export function formLabel(speciesName: string, varietyName: string): string {
+  const base = titleCase(speciesName.split('-'));
+  if (varietyName === speciesName) return base;
+  if (!varietyName.startsWith(`${speciesName}-`)) return titleCase(varietyName.split('-'));
+  const [kind = '', ...rest] = varietyName.slice(speciesName.length + 1).split('-');
+  const tail = rest.length > 0 ? ` ${titleCase(rest)}` : '';
+  if (kind === 'mega') return `Mega ${base}${tail}`;
+  if (kind === 'gmax') return `Gigantamax ${base}${tail}`;
+  if (kind === 'primal') return `Primal ${base}${tail}`;
+  // "pikachu-alola-cap" is Pikachu in an Alola *cap*, not an Alolan form.
+  const region = rest.at(-1) === 'cap' ? undefined : REGIONAL[kind];
+  if (region) return `${region} ${base}${rest.length > 0 ? ` (${titleCase(rest)})` : ''}`;
+  return `${base} (${titleCase([kind, ...rest])})`;
+}
+
+/** All forms of the species (the current one included), upstream order. */
+export function toVarieties(species: Pick<RawSpecies, 'name' | 'varieties'>): PokemonVariety[] {
+  return (species.varieties ?? []).map((v) => ({
+    id: idFromUrl(v.pokemon.url),
+    name: v.pokemon.name,
+    label: formLabel(species.name, v.pokemon.name),
+  }));
 }
 
 /** Alternate forms (megas, regional forms, …) have ids from 10001 up. */
@@ -235,5 +278,6 @@ export function toDetail(
     image: { url: imagePath(p.id, 475), width: 475, height: 475 },
     sprites: toSprites(p.sprites),
     neighbors,
+    varieties: toVarieties(species),
   };
 }

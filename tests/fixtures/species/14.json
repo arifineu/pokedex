@@ -112,5 +112,14 @@
   ],
   "evolution_chain": {
     "url": "https://pokeapi.co/api/v2/evolution-chain/5/"
-  }
+  },
+  "varieties": [
+    {
+      "is_default": true,
+      "pokemon": {
+        "name": "kakuna",
+        "url": "https://pokeapi.co/api/v2/pokemon/14/"
+      }
+    }
+  ]
 }

@@ -112,5 +112,21 @@
   ],
   "evolution_chain": {
     "url": "https://pokeapi.co/api/v2/evolution-chain/4/"
-  }
+  },
+  "varieties": [
+    {
+      "is_default": true,
+      "pokemon": {
+        "name": "butterfree",
+        "url": "https://pokeapi.co/api/v2/pokemon/12/"
+      }
+    },
+    {
+      "is_default": false,
+      "pokemon": {
+        "name": "butterfree-gmax",
+        "url": "https://pokeapi.co/api/v2/pokemon/10198/"
+      }
+    }
+  ]
 }

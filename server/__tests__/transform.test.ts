@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   cleanFlavorText,
   findNeighbors,
+  formLabel,
+  toVarieties,
   decimetresToMetres,
   englishDescription,
   englishGenus,
@@ -10,6 +12,7 @@ import {
   idFromUrl,
   rankByName,
   slimPokemon,
+  slimSpecies,
   toAbilities,
   toDetail,
   toSprites,
@@ -215,7 +218,9 @@ describe('toDetail', () => {
         backAnimated: expect.stringMatching(/\/showdown\/back\/25\.gif$/),
       },
       neighbors: { prev: null, next: null }, // default when no index is given
+      varieties: expect.arrayContaining([{ id: 10080, name: 'pikachu-rock-star', label: 'Pikachu (Rock Star)' }]),
     });
+    expect(detail.varieties[0]).toEqual({ id: 25, name: 'pikachu', label: 'Pikachu' }); // itself included, upstream order
     expect(detail.stats).toHaveLength(6);
   });
 });
@@ -275,5 +280,48 @@ describe('findNeighbors', () => {
     }));
     expect(findNeighbors(real, 25)).toEqual({ prev: { id: 24, name: 'arbok' }, next: { id: 26, name: 'raichu' } });
     expect(findNeighbors(real, 1025).next).toBeNull();
+  });
+});
+
+describe('forms ("Style")', () => {
+  it.each([
+    ['venusaur', 'venusaur', 'Venusaur'],
+    ['venusaur', 'venusaur-mega', 'Mega Venusaur'],
+    ['charizard', 'charizard-mega-x', 'Mega Charizard X'],
+    ['venusaur', 'venusaur-gmax', 'Gigantamax Venusaur'],
+    ['kyogre', 'kyogre-primal', 'Primal Kyogre'],
+    ['raichu', 'raichu-alola', 'Alolan Raichu'],
+    ['meowth', 'meowth-galar', 'Galarian Meowth'],
+    ['growlithe', 'growlithe-hisui', 'Hisuian Growlithe'],
+    ['tauros', 'tauros-paldea-combat-breed', 'Paldean Tauros (Combat Breed)'],
+    ['pikachu', 'pikachu-rock-star', 'Pikachu (Rock Star)'],
+    ['pikachu', 'pikachu-alola-cap', 'Pikachu (Alola Cap)'], // a cap, not an Alolan form
+    ['pikachu', 'pikachu-kalos-cap', 'Pikachu (Kalos Cap)'],
+    ['koraidon', 'koraidon-limited-build', 'Koraidon (Limited Build)'],
+    ['mr-mime', 'mr-mime-galar', 'Galarian Mr Mime'],
+    ['zygarde', 'zygarde-50', 'Zygarde (50)'],
+    ['unrelated', 'something-else', 'Something Else'],
+  ])('formLabel(%s, %s) → %s', (species, variety, label) => {
+    expect(formLabel(species, variety)).toBe(label);
+  });
+
+  it('lists every form in upstream order, the default form included', () => {
+    const venusaur = readFixture<RawSpecies>('species/3.json');
+    expect(toVarieties(venusaur)).toEqual([
+      { id: 3, name: 'venusaur', label: 'Venusaur' },
+      { id: 10033, name: 'venusaur-mega', label: 'Mega Venusaur' },
+      { id: 10195, name: 'venusaur-gmax', label: 'Gigantamax Venusaur' },
+    ]);
+  });
+
+  it('a species with a single form has just itself (and missing varieties is tolerated)', () => {
+    const ivysaur = readFixture<RawSpecies>('species/2.json');
+    expect(toVarieties(ivysaur)).toEqual([{ id: 2, name: 'ivysaur', label: 'Ivysaur' }]);
+    expect(toVarieties({ name: 'x', varieties: undefined as never })).toEqual([]);
+  });
+
+  it('slimSpecies keeps the varieties', () => {
+    const venusaur = readFixture<RawSpecies>('species/3.json');
+    expect(slimSpecies(venusaur).varieties).toHaveLength(3);
   });
 });

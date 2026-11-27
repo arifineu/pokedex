@@ -8,6 +8,7 @@ import { PokemonPager } from '../components/PokemonPager';
 import { SpriteToggle } from '../components/SpriteToggle';
 import { TeamButton } from '../components/TeamButton';
 import { TypeBadges } from '../components/TypeBadges';
+import { VarietyList } from '../components/VarietyList';
 import { useRouteData } from '../data/route-data';
 import { displayName, formatDexNumber, formatNumber, generationLabel, statLabel } from '../lib/format';
 import { typeStyle } from '../lib/types';
@@ -156,6 +157,13 @@ export function DetailPage() {
           </section>
         </div>
       </div>
+
+      <section aria-labelledby="style-heading" className="mt-12">
+        <h2 id="style-heading" className="mb-4 text-xl">
+          Style
+        </h2>
+        <VarietyList varieties={p.varieties} currentId={p.id} />
+      </section>
 
       <section aria-labelledby="evolution-heading" className="mt-12">
         <h2 id="evolution-heading" className="mb-4 text-xl">

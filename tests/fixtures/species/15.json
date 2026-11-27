@@ -112,5 +112,21 @@
   ],
   "evolution_chain": {
     "url": "https://pokeapi.co/api/v2/evolution-chain/5/"
-  }
+  },
+  "varieties": [
+    {
+      "is_default": true,
+      "pokemon": {
+        "name": "beedrill",
+        "url": "https://pokeapi.co/api/v2/pokemon/15/"
+      }
+    },
+    {
+      "is_default": false,
+      "pokemon": {
+        "name": "beedrill-mega",
+        "url": "https://pokeapi.co/api/v2/pokemon/10090/"
+      }
+    }
+  ]
 }

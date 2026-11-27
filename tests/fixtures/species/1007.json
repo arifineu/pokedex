@@ -112,5 +112,42 @@
   ],
   "evolution_chain": {
     "url": "https://pokeapi.co/api/v2/evolution-chain/535/"
-  }
+  },
+  "varieties": [
+    {
+      "is_default": true,
+      "pokemon": {
+        "name": "koraidon",
+        "url": "https://pokeapi.co/api/v2/pokemon/1007/"
+      }
+    },
+    {
+      "is_default": false,
+      "pokemon": {
+        "name": "koraidon-limited-build",
+        "url": "https://pokeapi.co/api/v2/pokemon/10264/"
+      }
+    },
+    {
+      "is_default": false,
+      "pokemon": {
+        "name": "koraidon-sprinting-build",
+        "url": "https://pokeapi.co/api/v2/pokemon/10265/"
+      }
+    },
+    {
+      "is_default": false,
+      "pokemon": {
+        "name": "koraidon-swimming-build",
+        "url": "https://pokeapi.co/api/v2/pokemon/10266/"
+      }
+    },
+    {
+      "is_default": false,
+      "pokemon": {
+        "name": "koraidon-gliding-build",
+        "url": "https://pokeapi.co/api/v2/pokemon/10267/"
+      }
+    }
+  ]
 }

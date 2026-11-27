@@ -112,5 +112,14 @@
   ],
   "evolution_chain": {
     "url": "https://pokeapi.co/api/v2/evolution-chain/538/"
-  }
+  },
+  "varieties": [
+    {
+      "is_default": true,
+      "pokemon": {
+        "name": "iron-leaves",
+        "url": "https://pokeapi.co/api/v2/pokemon/1010/"
+      }
+    }
+  ]
 }

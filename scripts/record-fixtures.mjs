@@ -48,6 +48,7 @@ const trimSpecies = (s) => ({
     .slice(0, 6)
     .map((f) => ({ flavor_text: f.flavor_text, language: { name: f.language.name } })),
   evolution_chain: { url: s.evolution_chain.url },
+  varieties: s.varieties.map((v) => ({ is_default: v.is_default, pokemon: { name: v.pokemon.name, url: v.pokemon.url } })),
 });
 
 const trimChain = (link) => ({
@@ -72,6 +73,7 @@ const pokemon = [
   'eevee',
   'koraidon-limited-build', // no sprites at all
   'iron-leaves', // Gen 9: PNG sprites, no Showdown GIFs
+  'venusaur-mega', // a form: its "Style" section lists Venusaur + Gigantamax
 ];
 const speciesIds = new Set();
 for (const name of pokemon) {

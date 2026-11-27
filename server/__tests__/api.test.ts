@@ -103,6 +103,20 @@ describe('GET /api/pokemon/:idOrName', () => {
     expect(calls.get('/pokemon')).toBe(1);
   });
 
+  it('includes every form as varieties (Venusaur, Mega, Gigantamax), the same list on each form', async () => {
+    const app = await api();
+    const all = [
+      { id: 3, name: 'venusaur', label: 'Venusaur' },
+      { id: 10033, name: 'venusaur-mega', label: 'Mega Venusaur' },
+      { id: 10195, name: 'venusaur-gmax', label: 'Gigantamax Venusaur' },
+    ];
+    expect((await app.get('/api/pokemon/venusaur')).body.varieties).toEqual(all);
+    const mega = await app.get('/api/pokemon/venusaur-mega');
+    expect(mega.status).toBe(200);
+    expect(mega.body.varieties).toEqual(all);
+    expect((await app.get('/api/pokemon/ivysaur')).body.varieties).toEqual([{ id: 2, name: 'ivysaur', label: 'Ivysaur' }]);
+  });
+
   it('flattens a branching chain (Eevee → 9 entries)', async () => {
     const res = await (await api()).get('/api/pokemon/eevee');
     expect(res.body.evolution).toHaveLength(9);

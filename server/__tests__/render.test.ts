@@ -79,6 +79,19 @@ describe('SSR: /pokemon/:name', () => {
     expect(res.text).toContain('href="/pokemon/arbok"');
   });
 
+  it('SSR detail: "Style" section above "Evolution chain", with the form links', async () => {
+    const res = await get('/pokemon/venusaur');
+    expect(res.status).toBe(200);
+    expect(res.text.indexOf('>Style</h2>')).toBeGreaterThan(-1);
+    expect(res.text.indexOf('>Style</h2>')).toBeLessThan(res.text.indexOf('>Evolution chain</h2>'));
+    expect(res.text).toContain('href="/pokemon/venusaur-mega"');
+    expect(res.text).toContain('Mega Venusaur');
+    // The form being viewed is in the list and marked current.
+    expect(res.text).toMatch(/<a[^>]*href="\/pokemon\/venusaur"[^>]*aria-current="page"|<a[^>]*aria-current="page"[^>]*href="\/pokemon\/venusaur"/);
+    const ivysaur = await get('/pokemon/ivysaur');
+    expect(ivysaur.text).toContain('This Pokémon does not have different form.');
+  });
+
   it('og:url uses the canonical lowercase name', async () => {
     const res = await get('/pokemon/Pikachu');
     expect(res.status).toBe(200);

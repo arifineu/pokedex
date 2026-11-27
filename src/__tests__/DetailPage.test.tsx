@@ -257,3 +257,69 @@ describe('PokemonPager (prev / next)', () => {
     expect(html).toContain('href="/pokemon/raichu"');
   });
 });
+
+describe('Style (forms)', () => {
+  const VENUSAUR_FORMS = [
+    { id: 3, name: 'venusaur', label: 'Venusaur' },
+    { id: 10033, name: 'venusaur-mega', label: 'Mega Venusaur' },
+    { id: 10195, name: 'venusaur-gmax', label: 'Gigantamax Venusaur' },
+  ];
+  const renderWith = (id: number, varieties: PokemonDetail['varieties']) =>
+    render(
+      inRouter(
+        <RouteDataContext.Provider value={{ data: { ...pikachuDetail, id, varieties } }}>
+          <DetailPage />
+        </RouteDataContext.Provider>,
+      ),
+    );
+  const styleRegion = () => within(screen.getByRole('region', { name: 'Style' }));
+
+  it('sits directly above "Evolution chain" and lists every form, the current one included', () => {
+    renderWith(3, VENUSAUR_FORMS);
+    const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
+    expect(headings.indexOf('Style') + 1).toBe(headings.indexOf('Evolution chain'));
+    expect(styleRegion().getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
+      ['Venusaur', '/pokemon/venusaur'],
+      ['Mega Venusaur', '/pokemon/venusaur-mega'],
+      ['Gigantamax Venusaur', '/pokemon/venusaur-gmax'],
+    ]);
+    for (const img of styleRegion().getAllByRole('presentation')) {
+      expect([img.getAttribute('width'), img.getAttribute('height'), img.getAttribute('alt')]).toEqual(['96', '96', '']);
+      expect(img.getAttribute('src')).toMatch(/^\/api\/images\/pokemon\/\d+\?w=96$/);
+    }
+  });
+
+  it('marks the form being viewed as current (active state)', () => {
+    renderWith(10033, VENUSAUR_FORMS);
+    const current = styleRegion()
+      .getAllByRole('link')
+      .filter((a) => a.getAttribute('aria-current') === 'page');
+    expect(current.map((a) => a.textContent)).toEqual(['Mega Venusaur']);
+    expect(current[0]!.className).toContain('ring-accent');
+    expect(styleRegion().getByRole('link', { name: 'Venusaur' }).className).not.toContain('ring-accent');
+  });
+
+  it('cards share one height: equal grid rows, each link filling its cell', () => {
+    renderWith(3, VENUSAUR_FORMS);
+    const list = styleRegion().getByRole('list');
+    expect(list.className).toContain('auto-rows-fr');
+    for (const li of styleRegion().getAllByRole('listitem')) {
+      expect(li.className).toContain('flex');
+      expect(li.querySelector('a')!.className).toContain('w-full');
+    }
+  });
+
+  it('shows the empty message when the species has only this one form', () => {
+    renderWith(2, [{ id: 2, name: 'ivysaur', label: 'Ivysaur' }]);
+    expect(styleRegion().getByText('This Pokémon does not have different form.')).toBeTruthy();
+    expect(styleRegion().queryAllByRole('link')).toHaveLength(0);
+  });
+
+  it('hides a form image whose artwork fails to load (no broken icon)', () => {
+    renderWith(3, VENUSAUR_FORMS);
+    const img = styleRegion().getAllByRole('presentation')[1]!;
+    expect(img.className).not.toContain('invisible');
+    fireEvent.error(img);
+    expect(img.className).toContain('invisible');
+  });
+});

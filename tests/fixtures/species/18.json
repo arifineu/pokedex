@@ -112,5 +112,21 @@
   ],
   "evolution_chain": {
     "url": "https://pokeapi.co/api/v2/evolution-chain/6/"
-  }
+  },
+  "varieties": [
+    {
+      "is_default": true,
+      "pokemon": {
+        "name": "pidgeot",
+        "url": "https://pokeapi.co/api/v2/pokemon/18/"
+      }
+    },
+    {
+      "is_default": false,
+      "pokemon": {
+        "name": "pidgeot-mega",
+        "url": "https://pokeapi.co/api/v2/pokemon/10073/"
+      }
+    }
+  ]
 }
