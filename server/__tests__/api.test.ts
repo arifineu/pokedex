@@ -243,6 +243,15 @@ describe('GET /api/pokemon (list)', () => {
     expect(res.body.pagination).toEqual({ limit, offset, total, nextOffset, prevOffset });
   });
 
+  it('502 (not 404) when upstream lists a Pokémon it then cannot return', async () => {
+    server.use(
+      http.get(`${POKEAPI}/pokemon`, () =>
+        HttpResponse.json({ count: 2, results: [{ name: 'pikachu', url: `${POKEAPI}/pokemon/25/` }, { name: 'ghost', url: `${POKEAPI}/pokemon/99998/` }] }),
+      ),
+    );
+    expectError(await (await api()).get('/api/pokemon'), 502, 'UPSTREAM_ERROR');
+  });
+
   it('returns an empty page past the last Pokémon', async () => {
     server.use(http.get(`${POKEAPI}/pokemon`, () => HttpResponse.json({ count: 1350, results: [] })));
     const res = await (await api()).get('/api/pokemon?offset=5000');

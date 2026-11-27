@@ -2,13 +2,15 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 import { App } from './App';
+import { createHttpApiClient } from './api/client';
+import { consumeInitialData } from './data/initial-data';
 
 const root = document.getElementById('root')!;
 
 const app = (
   <StrictMode>
     <BrowserRouter>
-      <App />
+      <App api={createHttpApiClient()} initialData={{ current: consumeInitialData() }} />
     </BrowserRouter>
   </StrictMode>
 );

@@ -6,6 +6,7 @@ import { mountPages } from './render.js';
 import { createImageService } from './services/images.js';
 import { createPokemonService } from './services/pokemon.js';
 import { createUpstream } from './services/upstream.js';
+import { createInProcessApi } from './ssr-api.js';
 
 export interface AppOptions {
   /** Vite middleware mode (true) or prebuilt dist/ (false). */
@@ -13,6 +14,8 @@ export interface AppOptions {
   /** Mount the page renderer. `false` gives an API-only app (BFF tests). */
   ssr?: boolean;
   root?: string;
+  /** Absolute origin for og:url (env PUBLIC_URL). */
+  publicUrl?: string;
   /** PokéAPI base URL (env POKEAPI_BASE). */
   pokeApiBase?: string;
   /** Upstream timeout; injectable so tests can exercise the 504 path quickly. */
@@ -30,6 +33,7 @@ export async function createApp(options: AppOptions = {}): Promise<App> {
     dev = process.env.NODE_ENV !== 'production',
     ssr = true,
     root = process.cwd(),
+    publicUrl = process.env.PUBLIC_URL ?? 'http://localhost:3000',
     pokeApiBase = process.env.POKEAPI_BASE ?? 'https://pokeapi.co/api/v2',
     upstreamTimeoutMs = 5000,
     hmr,
@@ -57,7 +61,15 @@ export async function createApp(options: AppOptions = {}): Promise<App> {
   app.use('/api', createApiRouter({ pokemon, images }), apiNotFound, apiErrorHandler);
 
   let close = async () => {};
-  if (ssr) close = await mountPages(app, { dev, root, ...(hmr !== undefined ? { hmr } : {}) });
+  if (ssr) {
+    close = await mountPages(app, {
+      dev,
+      root,
+      api: createInProcessApi(pokemon),
+      publicUrl: publicUrl.replace(/\/+$/, ''),
+      ...(hmr !== undefined ? { hmr } : {}),
+    });
+  }
 
   const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
     console.error(err);

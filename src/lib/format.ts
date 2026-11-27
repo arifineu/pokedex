@@ -1,0 +1,17 @@
+// Deterministic formatting (fixed locale), so server and client render identical text.
+
+const oneDecimal = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+
+export const formatNumber = (n: number) => oneDecimal.format(n);
+
+/** 25 → "#025" */
+export const formatDexNumber = (id: number) => `#${String(id).padStart(3, '0')}`;
+
+/** "mr-mime" → "Mr Mime" */
+export function displayName(name: string): string {
+  return name
+    .split('-')
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ');
+}

@@ -1,23 +1,32 @@
 import { Route, Routes } from 'react-router';
+import { ApiContext } from './api/context';
+import type { ApiClient } from './api/types';
+import { SsrRoute } from './components/SsrRoute';
+import { InitialDataContext, type InitialDataHolder } from './data/route-data';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { routes } from './routes';
 
-/** Shared by entry-server (inside StaticRouter) and entry-client (inside BrowserRouter). */
-export function App() {
-  return (
-    <Routes>
-      {routes.map(({ path, Component }) => (
-        <Route key={path} path={path} element={<Component />} />
-      ))}
-      <Route path="*" element={<Placeholder />} />
-    </Routes>
-  );
+export interface AppProps {
+  api: ApiClient;
+  initialData: InitialDataHolder;
 }
 
-function Placeholder() {
+/** Shared by entry-server (inside StaticRouter) and entry-client (inside BrowserRouter). */
+export function App({ api, initialData }: AppProps) {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-16">
-      <h1 className="text-3xl font-bold">Pokédex</h1>
-      <p className="mt-2">Scaffold is running. Pages arrive in later batches.</p>
-    </main>
+    <ApiContext.Provider value={api}>
+      <InitialDataContext.Provider value={initialData}>
+        <Routes>
+          {routes.map((route) => (
+            <Route
+              key={route.path}
+              path={route.path}
+              element={route.mode === 'ssr' ? <SsrRoute route={route} /> : <route.Component />}
+            />
+          ))}
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </InitialDataContext.Provider>
+    </ApiContext.Provider>
   );
 }

@@ -105,7 +105,22 @@ export function createPokemonService(upstream: Upstream) {
       // Types aren't in the list response: fetch each Pokémon (max 5 at a time).
       // Uses the same raw cache as detail and batch.
       const limiter = pLimit(FAN_OUT_LIMIT);
-      const data = await Promise.all(page.results.map((r) => limiter(async () => toSummary(await getPokemon(r.name)))));
+      const data = await Promise.all(
+        page.results.map((r) =>
+          limiter(async () => {
+            try {
+              return toSummary(await getPokemon(r.name));
+            } catch (err) {
+              // A name upstream just listed but can't serve is an upstream inconsistency,
+              // not "this Pokémon doesn't exist": don't let it turn the page into a 404.
+              if (err instanceof ApiError && err.code === 'POKEMON_NOT_FOUND') {
+                throw new ApiError(502, 'UPSTREAM_ERROR', `Upstream listed '${r.name}' but could not return it`);
+              }
+              throw err;
+            }
+          }),
+        ),
+      );
       const next = offset + limit;
       return {
         data,
